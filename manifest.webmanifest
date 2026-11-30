@@ -1,0 +1,13 @@
+{
+  "name": "진아의 화분 가계부",
+  "short_name": "진아의 화분",
+  "lang": "ko",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff6ef",
+  "theme_color": "#fff6ef",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
