@@ -116,7 +116,12 @@
           <li>날짜는 <b>결제해야 하는 날</b>을 적고, 할인 조건은 메모에 남겨.</li>
           <li>결제할 때까지 화분 맨 위에 보여. 실제로 결제한 날 <b>결제했어</b>를 두 번 눌러. 누른 날짜로 기록돼. 다른 날 결제했으면 <b>📒 내역</b>에서 날짜를 고쳐.</li>
         </ol>
-        <p>앱이 휴대폰 알림을 보내지는 못해. 아이폰 <b>미리 알림</b>에도 매달 반복으로 넣어 두면 더 확실해.</p>
+        <p><b>휴대폰 알림 받기</b>: <b>📌 고정</b>의 <b>캘린더에 알림 넣기</b>를 누르고 <b>모두 추가</b>를 눌러. 전날과 당일 오전 10시에 매달 알려 줘.</p>
+        <ul>
+          <li>날짜나 카드를 바꾸면 캘린더의 예전 일정을 지우고 다시 넣어.</li>
+          <li>이미 결제했어도 캘린더 알림은 울려.</li>
+          <li>버튼이 안 열리면 아이폰 <b>미리 알림</b>에 매달 반복으로 직접 넣어.</li>
+        </ul>
       </details>
       <details>
         <summary>카드값 다루기</summary>
@@ -279,6 +284,12 @@
       <h2>고정으로 나가는 돈</h2>
       <p class="sub">돈이 나가거나 카드로 결제되면 버튼을 눌러. 금액이 달랐으면 내역에서 고치면 돼.</p>
       <div id="fixedList"></div>
+    </div>
+    <div class="card" id="calCard">
+      <h2>📅 휴대폰 알림 받기</h2>
+      <p class="sub">🔔 표시한 항목을 아이폰 캘린더에 매달 반복으로 넣어. 전날과 당일 오전 10시에 알려 줘.</p>
+      <button type="button" class="primary" id="calAdd">캘린더에 알림 넣기</button>
+      <p class="sub">열린 화면에서 <b>모두 추가</b>를 눌러. 날짜나 카드를 바꾸면 캘린더의 예전 일정을 지우고 다시 넣어.</p>
     </div>
     <form class="card" id="fixedForm" novalidate>
       <h2 id="fixedTitle"></h2>
@@ -770,8 +781,28 @@ function renderBills(){
   }));
 }
 
+// 알림을 켠 고정 지출을 매달 반복되는 캘린더 일정(.ics)으로 만든다.
+function calendarText(){
+  const esc = s => String(s).replace(/[\\;,]/g, "\\$&").replace(/\r?\n/g, "\\n");
+  const compact = s => s.replace(/-/g, "");
+  const now = toDate(today()), stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const events = data.fixed.filter(f => f.remind).flatMap(f => {
+    // 오늘 이후의 첫 결제일. 그 달에 없는 날짜는 말일로 한다.
+    const on = n => { const y = now.getFullYear(), m = now.getMonth()+n; return fmt(new Date(y, m, Math.min(f.day, new Date(y,m+1,0).getDate()))); };
+    const first = compact(on(0) >= today() ? on(0) : on(1));
+    const rule = f.day <= 28 ? `BYMONTHDAY=${f.day}` : `BYMONTHDAY=${Array.from({length:f.day-27}, (_,i) => 28+i).join(",")};BYSETPOS=-1`;
+    const title = esc(`💳 ${f.pay}로 ${f.name} 결제`);
+    const alarm = trigger => ["BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${title}`, `TRIGGER:${trigger}`, "END:VALARM"];
+    return ["BEGIN:VEVENT", `UID:${f.id}@jina-pot`, `DTSTAMP:${stamp}`, `DTSTART:${first}T100000`, "DURATION:PT30M",
+      `RRULE:FREQ=MONTHLY;${rule}`, `SUMMARY:${title}`, `DESCRIPTION:${esc(f.note || "결제한 뒤 화분 가계부에서 결제했어를 눌러.")}`,
+      ...alarm("-P1D"), ...alarm("PT0S"), "END:VEVENT"];
+  });
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//jina-pot//KO", "CALSCALE:GREGORIAN", ...events, "END:VCALENDAR", ""].join("\r\n");
+}
+
 function renderFixed(){
   renderBills();
+  $("calCard").hidden = !data.fixed.some(f => f.remind);
   const p = periodFor(viewDate), box = $("fixedList");
   box.replaceChildren();
   if (!data.fixed.length) return box.append(el("div","아직 없어. 아래에서 추가해 줘.","sub"));
@@ -962,6 +993,13 @@ $("addPay").onclick = () => {
   if (name && !allPays().includes(name)){ data.pays.push(name); persist(); }
   $("newPay").value = ""; renderSettings();
 
+};
+$("calAdd").onclick = () => {
+  const a = el("a");
+  a.href = URL.createObjectURL(new Blob([calendarText()], {type:"text/calendar;charset=utf-8"}));
+  a.download = "pot-reminder.ics";
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 };
 $("export").onclick = () => {
   const a = el("a");
