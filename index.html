@@ -50,9 +50,15 @@
   .stat,.line{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:3px 0}
   .fx{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
   .fx .mid{flex:1;min-width:0;overflow-wrap:anywhere;text-align:left;border:0;border-radius:0;padding:0;background:none}
-  .fx .pay{white-space:nowrap;font-size:13px}
-  .fx .done{background:var(--goodsoft);border-color:var(--good)}
-  .fx .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+  .alert{border:2px solid var(--main);background:var(--soft)}
+  label.check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)}
+  label.check input{width:22px;height:22px;flex:none;accent-color:var(--main)}
+  .pay{white-space:nowrap;font-size:13px}
+  .done{background:var(--goodsoft);border-color:var(--good)}
+  .bill{border-bottom:1px solid var(--line);padding:10px 0}
+  .bill .top{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+  input:disabled{background:var(--goodsoft)}
   .fx .actual{width:180px;flex:none}
   .group{display:flex;justify-content:space-between;margin-top:14px;font-weight:700;font-size:14px}
   nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));display:flex;gap:2px;justify-content:center}
@@ -88,17 +94,39 @@
           <li><b>⚙️ 설정</b>에서 쓰는 카드를 추가해.</li>
           <li>신용카드는 <b>카드 결제 방식</b>에서 결제일(14일, 15일 등)을 골라. 체크카드는 그대로 두면 돼.</li>
           <li><b>📌 고정</b>에 매달 나가는 돈을 등록해.</li>
+          <li>이번 달에 이미 나간 고정 지출은 <b>나갔어</b>(카드는 <b>결제됐어</b>)를 눌러 표시해.</li>
         </ol>
       </details>
       <details>
         <summary>월급날에 할 일</summary>
         <ol>
           <li><b>🪴 화분 → 월급 받았어</b>에 생활 통장으로 들어온 금액과 날짜를 적어.</li>
-          <li><b>📌 고정</b>에서 청구서의 <b>실제 카드값</b>을 적어.</li>
-          <li>고정 금액을 보고 보낼 돈을 보내.</li>
-          <li>보낸 것마다 <b>나갔어</b>를 눌러.</li>
+          <li>카드별 청구 금액을 확인해. 다른 가족이 내는 카드라면 금액을 알려 달라고 해.</li>
+          <li><b>📌 고정</b> 맨 위 카드값 칸에 <b>실제 금액</b>을 적어.</li>
+          <li>카드값을 보내고 <b>보냈어</b>를 눌러.</li>
+          <li>고정 지출도 보낸 것마다 <b>나갔어</b>를 눌러.</li>
+          <li><b>🪴 화분</b>에서 <b>💦 모자란 돈</b>이 나오는지 확인해. 모자라면 그날 가족과 같이 정해.</li>
         </ol>
       </details>
+      <details>
+        <summary>🔔 할인 결제 깜빡하지 않기</summary>
+        <ol>
+          <li><b>📌 고정</b>에서 항목을 등록할 때 할인받는 카드를 고르고 <b>깜빡하지 않게 알려 줘</b>를 체크해. 이미 등록한 항목은 눌러서 고치면 돼.</li>
+          <li>금액은 <b>그 카드로 결제할 만큼만</b> 적어. 나눠 낸다면 카드별로 따로 등록해.</li>
+          <li>날짜는 <b>결제해야 하는 날</b>을 적고, 할인 조건은 메모에 남겨.</li>
+          <li>결제할 때까지 화분 맨 위에 보여. 실제로 결제한 날 <b>결제했어</b>를 두 번 눌러. 누른 날짜로 기록돼. 다른 날 결제했으면 <b>📒 내역</b>에서 날짜를 고쳐.</li>
+        </ol>
+        <p>앱이 휴대폰 알림을 보내지는 못해. 아이폰 <b>미리 알림</b>에도 매달 반복으로 넣어 두면 더 확실해.</p>
+      </details>
+      <details>
+        <summary>카드값 다루기</summary>
+        <ul>
+          <li>설정에서 결제일을 고른 카드만 카드값 칸이 생겨.</li>
+          <li><b>가족카드</b>처럼 같이 쓰는 카드는 내가 적은 것만 계산돼. <b>청구 금액을 꼭 적어.</b></li>
+          <li>가끔만 쓰는 카드도 쓸 때마다 그 카드로 기록해.</li>
+          <li>대출처럼 카드에서 매달 나가는 돈은 <b>📌 고정</b>에 그 카드로 <b>한 번만</b> 등록해.</li>
+          <li><b>보냈어</b>를 누르면 금액이 고정되고 <b>곧 나갈 돈</b>에서 사라져. 잘못 눌렀으면 두 번 눌러 취소하고 다시 적어.</li>
+        </ul>
       <details>
         <summary>매달 나가는 돈 등록하기</summary>
         <ul>
@@ -115,7 +143,7 @@
       <details>
         <summary>두 번 적으면 안 되는 것</summary>
         <ul>
-          <li>통장에서 <b>카드값</b>이 빠지는 것 (앱이 이미 뺐어)</li>
+          <li><b>카드값</b>을 보내거나 통장에서 빠지는 것 (앱이 이미 뺐어)</li>
           <li>월급을 생활 통장으로 옮긴 것</li>
           <li>현금을 뽑은 것 (쓸 때만 <b>현금</b>으로 적어)</li>
           <li>돈을 보낸 뒤, 받은 통장에서 보험료나 대출금이 빠지는 것</li>
@@ -126,9 +154,26 @@
         <ul>
           <li><b>더 쓸 수 있는 돈</b>: 받은 돈에서 고정으로 나갈 돈, 이번 카드값, 이미 쓴 돈을 뺀 금액이야.</li>
           <li><b>💦 모자란 돈</b>이 나오면 그만큼 돈이 부족하다는 뜻이야.</li>
-          <li><b>⏰ 곧 나갈 돈</b>: 7일 안에 낼 돈과, 날짜가 지났는데 아직 안 누른 고정 지출이야.</li>
+          <li><b>⏰ 곧 나갈 돈</b>: 7일 안에 낼 돈과, 날짜가 지났는데 아직 안 누른 카드값·고정 지출이야.</li>
+          <li><b>다음 월급에서 낼 카드값</b>: 다음 결제 때 낼 금액이야. 쓸 때마다 늘어.</li>
+          <li><b>화분</b>: 기록한 날이 3일, 7일, 14일, 30일이 되면 자라. 돈을 빨리 쓰면 표정이 달라져.</li>
           <li>신용카드는 1일부터 말일까지 쓴 돈이 <b>다음 달 결제일</b>에 나가. 그때의 월급에서 빼.</li>
           <li>지난달에 남은 돈은 자동으로 넘어오지 않아. 쓰려면 받은 돈에 더해서 적어.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>통장 잔액과 맞춰보기</summary>
+        <p><b>통장 잔액 − 아직 안 나간 통장 고정 지출 − 아직 안 보낸 카드값</b>이 <b>더 쓸 수 있는 돈</b>과 비슷하면 맞아.</p>
+        <p>차이가 크면 빠뜨린 기록이 있는지 봐. 지난달에 남은 돈을 받은 돈에 더하지 않았다면 그만큼도 차이가 나.</p>
+      </details>
+      <details>
+        <summary>가계부가 처음이라면</summary>
+        <ul>
+          <li><b>월급날</b>: 받은 돈, 카드값, 고정 지출을 확인해.</li>
+          <li><b>매일</b>: 쓴 돈만 적어. 빠뜨렸으면 나중에 날짜를 골라 적으면 돼.</li>
+          <li><b>일주일에 한 번</b>: 요약을 보내고 통장 내역과 같이 봐.</li>
+          <li><b>한 달 뒤</b>: 아깝거나 많이 쓴 것 중 딱 하나만 줄여봐.</li>
+          <li>처음 한두 달은 아끼는 것보다 <b>어디로 나가는지 아는 것</b>이 목표야.</li>
         </ul>
       </details>
       <details>
@@ -149,6 +194,10 @@
 
   <section id="home">
     <button type="button" id="helpOpen" style="width:100%;margin-top:12px">📖 사용법 보기</button>
+    <div class="card alert" id="remindCard">
+      <h2>🔔 잊지 말고 결제! (할인)</h2>
+      <div id="remindList"></div>
+    </div>
     <div class="card pot">
       <div id="plant"></div>
       <b id="stage"></b>
@@ -243,6 +292,11 @@
       <input id="fDay" inputmode="numeric" maxlength="2" placeholder="예: 25">
       <label for="fCat">종류</label>
       <select id="fCat"></select>
+      <label class="check"><input type="checkbox" id="fRemind"> 🔔 깜빡하지 않게 맨 위에서 알려 줘 (할인 결제 등)</label>
+      <div id="fNoteBox">
+        <label for="fNote">할인 메모</label>
+        <input id="fNote" maxlength="40" placeholder="예: 학원에서 이 카드로 직접 결제">
+      </div>
       <p class="sub" id="fError" role="alert"></p>
       <button class="primary" id="fSave"></button>
       <div class="row" id="fTools" style="margin-top:8px">
@@ -332,7 +386,9 @@ function clean(d){
     // 신용카드: {카드 이름: 결제일}. 없는 카드는 쓰는 즉시 빠지는 것으로 본다.
     credit: Object.fromEntries(Object.entries((d && d.credit) || {}).filter(([,day]) => isDay(day))),
     // 직접 적은 실제 카드값. id는 "카드 이름|사용한 달"
-    bills: arr("bills").filter(b => Number.isFinite(b.amount) && b.amount >= 0)
+    bills: arr("bills").filter(b => Number.isFinite(b.amount) && b.amount >= 0),
+    // "보냈어"를 누른 카드값. id는 bills와 같다.
+    sent: arr("sent").filter(s => isMoney(s.amount) && isDate(s.date))
   };
 }
 let data;
@@ -411,7 +467,9 @@ function bill(card, month){
   const waiting = month < today().slice(0,7) ? [] : data.fixed.filter(f => f.pay === card && !used.some(i => i.fixed === f.id));
   const id = `${card}|${month}`, actual = data.bills.find(b => b.id === id);
   const estimate = sum(used) + sum(waiting);
-  return {id, card, month, estimate, actual, amount: actual ? actual.amount : estimate};
+  // 이미 보낸 카드값은 보낸 금액으로 고정한다.
+  const sent = data.sent.find(s => s.id === id);
+  return {id, card, month, estimate, actual, sent, amount: sent ? sent.amount : actual ? actual.amount : estimate};
 }
 // 이 월급 기간에 결제일이 들어오는 카드값
 function periodBills(p){
@@ -528,12 +586,13 @@ function renderHome(){
   $("bigLabel").textContent = !p.salary ? "이 기간에 나간 돈" : short ? "💦 모자란 돈" : past ? "이때 남긴 돈" : "더 쓸 수 있는 돈";
   $("total").textContent = p.salary ? won(Math.abs(m.left)) : won(m.used + m.fixedPaid + m.billTotal);
   renderSoon(p, m);
+  renderRemind(p);
   $("bar").hidden = !p.salary;
   const fill = $("bar").firstElementChild;
   fill.style.width = !p.salary ? "0" : (m.free > 0 ? Math.min(100, m.used / m.free * 100) : 100) + "%";
   fill.className = p.salary && m.left < 0 ? "over" : "";
   const rows = p.salary ? [["받은 돈", won(p.salary.amount)]] : [];
-  m.bills.forEach(b => rows.push([`💳 ${b.card} (${md(b.due)})`, won(b.amount)]));
+  m.bills.forEach(b => rows.push([`💳 ${b.card} (${md(b.due)})${b.sent ? " ✓ 보냄" : ""}`, won(b.amount)]));
   rows.push(["고정 · 나간 돈", won(m.fixedPaid)]);
   if (!past) rows.push(["고정 · 나갈 돈", won(m.fixedWait)]);
   rows.push(["그 밖에 쓴 돈", won(m.used)]);
@@ -563,9 +622,9 @@ function renderHome(){
 function renderSoon(p, m){
   const now = today(), limit = addDays(now,7);
   const rows = !inPeriod(p, now) ? [] : [
-    ...data.fixed.filter(f => !periodItems(p).some(i => i.fixed === f.id))
+    ...data.fixed.filter(f => !f.remind && !periodItems(p).some(i => i.fixed === f.id))
       .map(f => ({due:dueDate(p,f.day), name:`${f.name} · ${f.pay}`, amount:f.amount, late:true})),
-    ...m.bills.filter(b => b.due >= now && b.amount > 0).map(b => ({due:b.due, name:`💳 ${b.card} 카드값`, amount:b.amount}))
+    ...m.bills.filter(b => !b.sent && b.amount > 0).map(b => ({due:b.due, name:`💳 ${b.card} 카드값`, amount:b.amount, late:true}))
   ].filter(r => r.due <= limit).sort((a,b) => a.due.localeCompare(b.due));
   $("soonCard").hidden = !rows.length;
   $("soonList").replaceChildren(...rows.map(r => {
@@ -573,6 +632,39 @@ function renderSoon(p, m){
     const when = r.due === now ? "오늘" : r.late && r.due < now ? `${md(r.due)} 지남` : md(r.due);
     line.append(el("span", `${when} · ${r.name}`), el("b", won(r.amount)));
     return line;
+  }));
+}
+
+// 고정 지출이 나간 것으로 기록한다.
+function markPaid(f,p,paidOn){
+  const now = today(), due = dueDate(p,f.day);
+  const date = paidOn || (due < now ? due : inPeriod(p, now) ? now : due);
+  data.items.push({id:newId(), fixed:f.id, amount:f.amount, date, cat:f.cat, pay:f.pay, mood:"", memo:f.name});
+  persist();
+}
+
+// 알림을 켠 고정 지출은 결제할 때까지 지금 기간의 맨 위에 남는다.
+function renderRemind(p){
+  const now = today();
+  const rows = !inPeriod(p, now) ? [] : data.fixed
+    .filter(f => f.remind && !periodItems(p).some(i => i.fixed === f.id))
+    .map(f => ({f, due:dueDate(p,f.day)})).sort((a,b) => a.due.localeCompare(b.due));
+  $("remindCard").hidden = !rows.length;
+  $("remindList").replaceChildren(...rows.map(({f,due}) => {
+    const left = daysBetween(now, due);
+    const when = left < 0 ? `❗ ${md(due)} 지났어` : left === 0 ? "❗ 오늘까지" : `${md(due)}까지 (${left}일 남음)`;
+    const row = el("div",null,"fx"), mid = el("div",null,"grow"), btn = el("button", "결제했어", "pay");
+    mid.append(el("b", `${f.pay}로 ${f.name} ${won(f.amount)}`), el("div", when, "sub"));
+    if (f.note) mid.append(el("div", `💡 ${f.note}`, "sub"));
+    btn.type = "button";
+    // 잘못 누르지 않게 두 번 눌러야 기록한다.
+    btn.onclick = () => {
+      if (btn.textContent !== "맞아?") return btn.textContent = "맞아?";
+      // 늦게 결제했을 수 있으니 누른 날로 적는다.
+      markPaid(f,p,today()); renderHome();
+    };
+    row.append(mid, btn);
+    return row;
   }));
 }
 
@@ -630,6 +722,9 @@ function resetFixed(f){
   $("fPay").value = f ? f.pay : "계좌이체";
   $("fDay").value = f ? f.day : "";
   $("fCat").value = f ? catOf(f.cat)[0] : "etc";
+  $("fRemind").checked = !!(f && f.remind);
+  $("fNote").value = (f && f.note) || "";
+  $("fNoteBox").hidden = !$("fRemind").checked;
   $("fixedTitle").textContent = f ? "고정 지출 고치기" : "고정 지출 추가";
   $("fSave").textContent = f ? "고친 내용 저장" : "추가하기";
   $("fTools").hidden = !f;
@@ -637,29 +732,47 @@ function resetFixed(f){
 }
 
 function renderBills(){
-  const bills = periodBills(periodFor(viewDate));
+  const p = periodFor(viewDate), bills = periodBills(p);
   $("billCard").hidden = !bills.length;
   $("billList").replaceChildren(...bills.map(b => {
-    const row = el("div",null,"fx"), mid = el("div",null,"grow"), input = el("input",null,"actual");
+    const row = el("div",null,"bill"), top = el("div",null,"top"), mid = el("div",null,"grow"), input = el("input");
+    const btn = el("button", b.sent ? "✓ 보냈어" : "보냈어", b.sent ? "pay done" : "pay");
+    const canSend = amount => !!b.sent || (amount > 0 && p.start <= today());
+    btn.type = "button";
+    btn.disabled = !canSend(b.amount);
+    btn.setAttribute("aria-pressed", !!b.sent);
+    btn.onclick = () => {
+      if (b.sent){
+        if (btn.textContent !== "취소할까?") return btn.textContent = "취소할까?";
+        data.sent = data.sent.filter(s => s.id !== b.id);
+      } else {
+        data.sent.push({id:b.id, amount:bill(b.card, b.month).amount, date:today()});
+      }
+      persist(); renderBills();
+    };
+    input.disabled = !!b.sent;
     mid.append(el("div", `${b.card} · ${md(b.due)} 결제`), el("div", `${Number(b.month.slice(5))}월에 쓴 돈 ${won(b.estimate)}`, "sub"));
     input.inputMode = "numeric"; input.placeholder = "실제 금액";
     input.setAttribute("aria-label", `${b.card} 실제 카드값`);
-    input.value = b.actual ? b.actual.amount.toLocaleString("ko-KR") : "";
+    input.value = b.sent ? b.sent.amount.toLocaleString("ko-KR") : b.actual ? b.actual.amount.toLocaleString("ko-KR") : "";
+    if (b.sent) mid.append(el("div", `${md(b.sent.date)}에 보냄`, "sub"));
     input.oninput = () => {
       const typed = input.value.replace(/\D/g, ""), n = num(typed);
       input.value = typed ? n.toLocaleString("ko-KR") : "";
       data.bills = data.bills.filter(x => x.id !== b.id);
       if (typed) data.bills.push({id:b.id, amount:n});
       persist();
+      btn.disabled = !canSend(typed ? n : b.estimate);
     };
-    row.append(mid, input);
+    top.append(mid, btn);
+    row.append(top, input);
     return row;
   }));
 }
 
 function renderFixed(){
   renderBills();
-  const p = periodFor(viewDate), now = today(), box = $("fixedList");
+  const p = periodFor(viewDate), box = $("fixedList");
   box.replaceChildren();
   if (!data.fixed.length) return box.append(el("div","아직 없어. 아래에서 추가해 줘.","sub"));
   const groups = {};
@@ -674,19 +787,16 @@ function renderFixed(){
       const word = isCredit(pay) ? "결제됐어" : "나갔어";
       const row = el("div",null,"fx"), mid = el("button",null,"mid"), btn = el("button", paid ? `✓ ${word}` : word, paid ? "pay done" : "pay");
       mid.type = btn.type = "button";
-      mid.append(el("div", `${catOf(f.cat)[1]} ${f.name}`), el("div", `${md(due)} · ${won(paid ? paid.amount : f.amount)}`, "sub"));
+      mid.append(el("div", `${catOf(f.cat)[1]} ${f.name}${f.remind ? " 🔔" : ""}`),el("div", `${md(due)} · ${won(paid ? paid.amount : f.amount)}`, "sub"));
       mid.onclick = () => { resetFixed(f); $("fixedForm").scrollIntoView({behavior:"smooth"}); };
-      btn.disabled = !paid && p.start > now;
+      btn.disabled = !paid && p.start > today();
       btn.setAttribute("aria-pressed", !!paid);
       btn.onclick = () => {
         if (paid){
           if (btn.textContent !== "취소할까?") return btn.textContent = "취소할까?";
-          data.items = data.items.filter(i => i.id !== paid.id);
-        } else {
-          const date = due < now ? due : inPeriod(p, now) ? now : due;
-          data.items.push({id:newId(), fixed:f.id, amount:f.amount, date, cat:f.cat, pay:f.pay, mood:"", memo:f.name});
-        }
-        persist(); renderFixed();
+          data.items = data.items.filter(i => i.id !== paid.id); persist();
+        } else markPaid(f,p);
+        renderFixed();
       };
 
       row.append(mid, btn); box.append(row);
@@ -831,13 +941,15 @@ $("fixedForm").onsubmit = e => {
   const name = $("fName").value.trim(), amount = num($("fAmount").value), day = num($("fDay").value);
   const missing = !name ? "이름을 적어 줘." : !amount ? "금액을 적어 줘." : !isDay(day) ? "날짜는 1부터 31 사이로 적어 줘." : "";
   if (missing) return $("fError").textContent = missing;
-  const f = {id: fixedId || newId(), name, amount, day, pay:$("fPay").value, cat:$("fCat").value};
+  const remind = $("fRemind").checked;
+  const f = {id: fixedId || newId(), name, amount, day, pay:$("fPay").value, cat:$("fCat").value, remind, note: remind ? $("fNote").value.trim() : ""};
   const before = data.fixed;
   data.fixed = fixedId ? before.map(x => x.id === f.id ? f : x) : [...before, f];
   if (!persist()){ data.fixed = before; return $("fError").textContent = "저장하지 못했어."; }
   resetFixed(); renderFixed();
 };
 $("fCancel").onclick = () => resetFixed();
+$("fRemind").onchange = () => $("fNoteBox").hidden = !$("fRemind").checked;
 $("fDel").onclick = e => {
   if (e.target.textContent === "삭제") return e.target.textContent = "한 번 더 누르면 삭제";
   // 이미 나간 기록은 남긴다.
@@ -866,7 +978,7 @@ $("import").onchange = async e => {
     // 지금 기록은 지우지 않고 합친다.
     if (!data.salaries.length && !data.fixed.length) data.payday = incoming.payday;
     const merge = key => { const ids = new Set(data[key].map(i => i.id)); const added = incoming[key].filter(i => !ids.has(i.id)); data[key].push(...added); return added.length; };
-    const count = merge("items") + merge("salaries") + merge("fixed") + merge("bills");
+    const count = merge("items") + merge("salaries") + merge("fixed") + merge("bills") + merge("sent");
     data.credit = {...incoming.credit, ...data.credit};
     data.pays = [...new Set([...data.pays, ...incoming.pays])];
     persist(); renderSettings();
