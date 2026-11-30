@@ -88,10 +88,13 @@
   @media (prefers-reduced-motion:reduce){#alarm,.alarmbox,.siren,.danger{animation:none!important}}
   [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="chii.css">
 </head>
 <body>
 <div id="gate">
   <div class="card gatebox">
+    <div class="trio" aria-hidden="true"><span data-chi="1"></span><span data-chi="0"></span><span data-chi="2"></span></div>
     <h2>🌱 진아의 화분</h2>
     <div id="gateWait"><p id="gateText">가계부를 불러오는 중이야…</p></div>
     <form id="loginForm" novalidate hidden>
@@ -114,7 +117,9 @@
 </div>
 <div id="alarm" role="alertdialog" aria-modal="true" aria-labelledby="alarmTitle" hidden>
   <div class="alarmbox">
-    <div class="siren" aria-hidden="true">🚨</div>
+    <div class="siren" aria-hidden="true">🚨 🚨 🚨</div>
+    <div class="faces" id="alarmFace" aria-hidden="true"></div>
+    <p class="shout" id="alarmShout"></p>
     <h2 id="alarmTitle"></h2>
     <div class="big" id="alarmAmount"></div>
     <p id="alarmText"></p>
@@ -134,7 +139,7 @@
 
   <section id="help" hidden>
     <div class="card">
-      <h2>📖 사용법</h2>
+      <div class="peek"><span class="mini" data-chi="1"></span><h2>📖 사용법</h2></div>
       <p class="sub">궁금한 걸 눌러 봐.</p>
       <details open>
         <summary>처음 한 번만 할 일</summary>
@@ -262,13 +267,14 @@
     <button type="button" id="helpOpen" style="width:100%;margin-top:12px">📖 사용법 보기</button>
     <button type="button" class="danger" id="danger" hidden></button>
     <div class="card alert" id="remindCard">
-      <h2>🔔 잊지 말고 결제! (할인)</h2>
+      <div class="peek"><span class="mini" data-chi="2"></span><h2>🔔 잊지 말고 결제! (할인)</h2></div>
       <div id="remindList"></div>
     </div>
     <div class="card pot">
-      <div id="plant"></div>
+      <div class="scene"><div id="plant"></div><div id="friends"></div></div>
       <b id="stage"></b>
       <div class="sub" id="grow"></div>
+      <div class="sub" id="friendCount"></div>
       <p class="say" id="say"></p>
     </div>
     <div class="card">
@@ -308,7 +314,7 @@
 
   <section id="write" hidden>
     <form class="card" id="form" novalidate>
-      <h2 id="formTitle">오늘 뭐 썼어?</h2>
+      <div class="peek"><span class="mini" data-chi="0"></span><h2 id="formTitle">오늘 뭐 썼어?</h2></div>
       <div id="quickBox" style="margin-bottom:12px">
         <div class="sub" style="margin-bottom:6px">자주 쓴 것 · 누르면 채워 줘</div>
         <div class="chips" id="quick"></div>
@@ -338,12 +344,12 @@
 
   <section id="fixed" hidden>
     <div class="card" id="billCard">
-      <h2>💳 이번 월급에서 낼 카드값</h2>
+      <div class="peek"><span class="mini" data-chi="4"></span><h2>💳 이번 월급에서 낼 카드값</h2></div>
       <p class="sub">적은 내역으로 계산했어. 청구서 금액이 다르면 실제 금액을 적어 줘. 지우면 다시 계산한 금액을 써.</p>
       <div id="billList"></div>
     </div>
     <div class="card">
-      <h2>고정으로 나가는 돈</h2>
+      <div class="peek"><span class="mini" data-chi="5"></span><h2>고정으로 나가는 돈</h2></div>
       <p class="sub">돈이 나가거나 카드로 결제되면 버튼을 눌러. 금액이 달랐으면 내역에서 고치면 돼.</p>
       <div id="fixedList"></div>
     </div>
@@ -385,7 +391,7 @@
       <p class="sub" id="shareMsg" role="status" style="margin:8px 0 0">합계만 보내. 메모는 빠져.</p>
       <textarea id="shareText" rows="9" readonly hidden></textarea>
     </div>
-    <div class="card" id="compareCard"><h2>지난 기간과 비교</h2><div id="compare"></div></div>
+    <div class="card" id="compareCard"><div class="peek"><span class="mini" data-chi="3"></span><h2>지난 기간과 비교</h2></div><div id="compare"></div></div>
     <div class="card"><h2>카드별</h2><div id="byPay"></div></div>
     <div class="card"><h2>어디에 썼나</h2><div id="byCat"></div></div>
     <div class="card"><h2>마음 돌아보기</h2><div id="byMood"></div></div>
@@ -394,7 +400,7 @@
 
   <section id="settings" hidden>
     <div class="card">
-      <h2>월급날</h2>
+      <div class="peek"><span class="mini" data-chi="6"></span><h2>월급날</h2></div>
       <label for="payday" style="margin-top:0">보통 매달 며칠에 받아?</label>
       <input id="payday" inputmode="numeric" maxlength="2">
       <p class="sub">주말이면 앞의 금요일로 계산해. 공휴일처럼 다른 날 받으면 "월급 받았어"에 실제 받은 날을 적으면 돼.</p>
@@ -439,6 +445,7 @@
   <button data-tab="settings">⚙️ 설정</button>
 </nav>
 
+<script src="chii.js"></script>
 <script>
 const KEY = "jina-pot-v1";
 const CATS = [["food","🍚","밥"],["cafe","🧋","카페·간식"],["shop","🛍️","쇼핑"],["beauty","💄","꾸미기"],["move","🚌","교통"],["fun","🎮","놀기"],["life","🧻","생활"],["edu","📚","학원·교육"],["home","🏠","집·통신·보험"],["save","🐷","저축"],["etc","📦","기타"]];
@@ -663,6 +670,7 @@ function renderHome(){
   $("stage").textContent = names[level];
   $("grow").textContent = `기록한 날 ${days}일` + (level < 4 ? ` · ${steps[level+1]-days}일 더 쓰면 자라` : " · 다 자랐어!");
   $("say").textContent = say;
+  renderFriends(level, mood);
 
   const short = p.salary && m.left < 0;
   $("bigLabel").textContent = !p.salary ? "이 기간에 나간 돈" : short ? "💦 모자란 돈" : past ? "이때 남긴 돈" : "더 쓸 수 있는 돈";
@@ -718,6 +726,7 @@ function showAlarm(d){
   $("alarmTitle").textContent = d.title;
   $("alarmAmount").textContent = d.amount;
   $("alarmText").textContent = d.text;
+  chiiAlarm(d.level);
   $("alarm").hidden = false;
   $("alarmOk").focus();
   if (navigator.vibrate) navigator.vibrate([300,100,300,100,500]);
@@ -726,6 +735,7 @@ let alarmed = 0; // 이번에 앱을 켠 뒤 알람으로 보여준 가장 높�
 function renderDanger(p){
   const d = dangerNow(), here = inPeriod(p, today());
   $("danger").hidden = !here || !d.level;
+  chiiDanger(here ? d.level : 0);
   if ($("danger").hidden) return;
   $("danger").dataset.level = d.level;
   $("danger").textContent = `${d.level === 1 ? "⚠️" : "🚨"} ${d.title} ${d.amount}`;
@@ -1048,6 +1058,7 @@ $("form").onsubmit = e => {
   if (ring) alarmed = Math.max(alarmed, risk.level);
   show(edited ? "list" : "home");
   if (ring) showAlarm(risk);
+  else if (!edited) chiiCheer("잘 적었어! 🎉");
 };
 $("alarmOk").onclick = () => $("alarm").hidden = true;
 $("cancel").onclick = () => { resetForm(); show("list"); };
@@ -1072,6 +1083,7 @@ $("payForm").onsubmit = e => {
   data.salaries = [...before.filter(s => s.id !== payId), {id: payId || newId(), amount, date}];
   if (!persist()){ data.salaries = before; return $("payError").textContent = "저장하지 못했어."; }
   viewDate = date; show("home");
+  if (!dangerNow().level) chiiCheer("월급이다~! 이번 달도 힘내자!", true);
 };
 $("payDel").onclick = e => {
   if (e.target.textContent === "삭제") return e.target.textContent = "한 번 더 누르면 삭제";
