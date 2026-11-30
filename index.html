@@ -23,6 +23,7 @@
   button,input,select{font:inherit;color:inherit}
   button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px}
   button:disabled{opacity:.4;cursor:default}
+  textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;color:inherit}
   input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:16px;min-width:0}
   .row{display:flex;gap:8px;align-items:center}
   .between{justify-content:space-between}
@@ -57,6 +58,11 @@
   nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));display:flex;gap:2px;justify-content:center}
   nav button{flex:1;max-width:110px;border:0;padding:8px 0;font-size:13px;white-space:nowrap}
   nav button[aria-current="page"]{background:var(--soft);font-weight:700}
+  details{border-top:1px solid var(--line);font-size:14px}
+  summary{cursor:pointer;font-weight:700;padding:12px 0}
+  details ol,details ul{margin:0 0 12px;padding-left:20px}
+  details li{margin-bottom:6px}
+  details p{margin:0 0 12px}
   [hidden]{display:none!important}
 </style>
 </head>
@@ -71,7 +77,78 @@
     </div>
   </header>
 
+  <section id="help" hidden>
+    <div class="card">
+      <h2>📖 사용법</h2>
+      <p class="sub">궁금한 걸 눌러 봐.</p>
+      <details open>
+        <summary>처음 한 번만 할 일</summary>
+        <ol>
+          <li>아이폰은 Safari에서 열고 <b>공유 → 홈 화면에 추가</b>. 그다음부터는 홈 화면의 화분 아이콘으로 열어.</li>
+          <li><b>⚙️ 설정</b>에서 쓰는 카드를 추가해.</li>
+          <li>신용카드는 <b>카드 결제 방식</b>에서 결제일(14일, 15일 등)을 골라. 체크카드는 그대로 두면 돼.</li>
+          <li><b>📌 고정</b>에 매달 나가는 돈을 등록해.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>월급날에 할 일</summary>
+        <ol>
+          <li><b>🪴 화분 → 월급 받았어</b>에 생활 통장으로 들어온 금액과 날짜를 적어.</li>
+          <li><b>📌 고정</b>에서 청구서의 <b>실제 카드값</b>을 적어.</li>
+          <li>고정 금액을 보고 보낼 돈을 보내.</li>
+          <li>보낸 것마다 <b>나갔어</b>를 눌러.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>매달 나가는 돈 등록하기</summary>
+        <ul>
+          <li>보험료, 대출금처럼 통장에서 보내는 돈은 <b>계좌이체</b>로 등록해. 가족 통장으로 보내는 돈도 마찬가지야.</li>
+          <li>학원비처럼 카드로 결제되는 돈은 그 카드를 골라.</li>
+          <li>나가거나 결제되면 버튼을 눌러. 금액이 달랐으면 <b>📒 내역</b>에서 고쳐.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>평소에 쓴 돈 적기</summary>
+        <p><b>✏️ 쓰기</b>에서 금액, 어디에, 무엇으로를 고르고 <b>기록하기</b>. 메모와 기분은 안 적어도 돼.</p>
+        <p>똑같은 지출을 두 번 넘게 적으면 위에 <b>자주 쓴 것</b>이 생겨. 누르고 기록하기만 하면 돼.</p>
+      </details>
+      <details>
+        <summary>두 번 적으면 안 되는 것</summary>
+        <ul>
+          <li>통장에서 <b>카드값</b>이 빠지는 것 (앱이 이미 뺐어)</li>
+          <li>월급을 생활 통장으로 옮긴 것</li>
+          <li>현금을 뽑은 것 (쓸 때만 <b>현금</b>으로 적어)</li>
+          <li>돈을 보낸 뒤, 받은 통장에서 보험료나 대출금이 빠지는 것</li>
+        </ul>
+      </details>
+      <details>
+        <summary>숫자 읽는 법</summary>
+        <ul>
+          <li><b>더 쓸 수 있는 돈</b>: 받은 돈에서 고정으로 나갈 돈, 이번 카드값, 이미 쓴 돈을 뺀 금액이야.</li>
+          <li><b>💦 모자란 돈</b>이 나오면 그만큼 돈이 부족하다는 뜻이야.</li>
+          <li><b>⏰ 곧 나갈 돈</b>: 7일 안에 낼 돈과, 날짜가 지났는데 아직 안 누른 고정 지출이야.</li>
+          <li>신용카드는 1일부터 말일까지 쓴 돈이 <b>다음 달 결제일</b>에 나가. 그때의 월급에서 빼.</li>
+          <li>지난달에 남은 돈은 자동으로 넘어오지 않아. 쓰려면 받은 돈에 더해서 적어.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>돌아보고 같이 보기</summary>
+        <ul>
+          <li><b>📒 내역</b>의 <b>지난 기간과 비교</b>에서 더 썼는지 덜 썼는지 볼 수 있어. 지난 기록이 쌓이면 나타나.</li>
+          <li><b>이번 기간 요약 보내기</b>를 누르면 합계를 카톡 등으로 보낼 수 있어.</li>
+          <li>일주일에 한 번, 같은 요일에 요약을 보내고 같이 보면 좋아.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>기록 지키기</summary>
+        <p>기록은 이 휴대폰에만 저장돼. 아이콘을 지우거나 휴대폰을 바꾸기 전에 <b>⚙️ 설정 → 백업 받기</b>를 해.</p>
+      </details>
+    </div>
+    <button type="button" class="primary" id="helpClose">화분 보러 가기</button>
+  </section>
+
   <section id="home">
+    <button type="button" id="helpOpen" style="width:100%;margin-top:12px">📖 사용법 보기</button>
     <div class="card pot">
       <div id="plant"></div>
       <b id="stage"></b>
@@ -84,6 +161,11 @@
       <div class="bar" id="bar"><i></i></div>
       <div id="lines"></div>
       <div class="sub" id="dayText"></div>
+    </div>
+    <div class="card" id="soonCard">
+      <h2>⏰ 곧 나갈 돈 (7일 안)</h2>
+      <div id="soonList"></div>
+      <button type="button" id="soonGo" style="width:100%;margin-top:8px">📌 고정에서 확인하기</button>
     </div>
     <div class="card" id="nextCard">
       <div class="sub">💳 다음 월급에서 낼 카드값</div>
@@ -111,6 +193,10 @@
   <section id="write" hidden>
     <form class="card" id="form" novalidate>
       <h2 id="formTitle">오늘 뭐 썼어?</h2>
+      <div id="quickBox" style="margin-bottom:12px">
+        <div class="sub" style="margin-bottom:6px">자주 쓴 것 · 누르면 채워 줘</div>
+        <div class="chips" id="quick"></div>
+      </div>
       <input id="amount" inputmode="numeric" placeholder="0원" autocomplete="off" aria-label="금액">
       <label>어디에</label>
       <div class="chips" id="cats"></div>
@@ -167,6 +253,12 @@
   </section>
 
   <section id="list" hidden>
+    <div class="card">
+      <button type="button" class="primary" id="share">📤 이번 기간 요약 보내기</button>
+      <p class="sub" id="shareMsg" role="status" style="margin:8px 0 0">합계만 보내. 메모는 빠져.</p>
+      <textarea id="shareText" rows="9" readonly hidden></textarea>
+    </div>
+    <div class="card" id="compareCard"><h2>지난 기간과 비교</h2><div id="compare"></div></div>
     <div class="card"><h2>카드별</h2><div id="byPay"></div></div>
     <div class="card"><h2>어디에 썼나</h2><div id="byCat"></div></div>
     <div class="card"><h2>마음 돌아보기</h2><div id="byMood"></div></div>
@@ -367,6 +459,29 @@ function renderForm(){
   $("formTitle").textContent = draft.id ? "기록 고치기" : "오늘 뭐 썼어?";
   $("save").textContent = draft.id ? "고친 내용 저장" : "기록하기";
   $("editTools").hidden = !draft.id;
+  renderQuick();
+}
+
+// 두 번 넘게 똑같이 적은 지출을 많이 쓴 순서로 네 개까지 보여준다.
+function renderQuick(){
+  const seen = new Map();
+  data.items.filter(i => !i.fixed).forEach(i => {
+    const key = JSON.stringify([i.amount, i.cat, i.pay, i.memo || ""]);
+    seen.set(key, {item:i, count:(seen.get(key)?.count || 0) + 1});
+  });
+  const top = [...seen.values()].filter(x => x.count >= 2).sort((a,b) => b.count - a.count).slice(0,4);
+  $("quickBox").hidden = !!draft.id || !top.length;
+  $("quick").replaceChildren(...top.map(({item:i}) => {
+    const c = catOf(i.cat), b = el("button", `${c[1]} ${i.memo || c[2]} ${won(i.amount)}`, "chip");
+    b.type = "button";
+    b.onclick = () => {
+      draft = {...draft, cat:i.cat, pay:i.pay};
+      $("amount").value = i.amount.toLocaleString("ko-KR"); $("memo").value = i.memo || "";
+      $("error").textContent = "";
+      renderForm();
+    };
+    return b;
+  }));
 }
 
 function resetForm(){
@@ -409,8 +524,10 @@ function renderHome(){
   $("grow").textContent = `기록한 날 ${days}일` + (level < 4 ? ` · ${steps[level+1]-days}일 더 쓰면 자라` : " · 다 자랐어!");
   $("say").textContent = say;
 
-  $("bigLabel").textContent = p.salary ? (past ? "이때 남긴 돈" : "더 쓸 수 있는 돈") : "이 기간에 나간 돈";
-  $("total").textContent = p.salary ? signed(m.left) : won(m.used + m.fixedPaid + m.billTotal);
+  const short = p.salary && m.left < 0;
+  $("bigLabel").textContent = !p.salary ? "이 기간에 나간 돈" : short ? "💦 모자란 돈" : past ? "이때 남긴 돈" : "더 쓸 수 있는 돈";
+  $("total").textContent = p.salary ? won(Math.abs(m.left)) : won(m.used + m.fixedPaid + m.billTotal);
+  renderSoon(p, m);
   $("bar").hidden = !p.salary;
   const fill = $("bar").firstElementChild;
   fill.style.width = !p.salary ? "0" : (m.free > 0 ? Math.min(100, m.used / m.free * 100) : 100) + "%";
@@ -440,6 +557,57 @@ function renderHome(){
   $("payNew").hidden = !(p.salary && isNow && daysBetween(now, p.end) <= 7);
   $("payOpen").hidden = p.start > now;
   $("payForm").hidden = true;
+}
+
+// 지금 기간에서 7일 안에 낼 돈. 날짜가 지났는데 안 누른 고정 지출도 보여준다.
+function renderSoon(p, m){
+  const now = today(), limit = addDays(now,7);
+  const rows = !inPeriod(p, now) ? [] : [
+    ...data.fixed.filter(f => !periodItems(p).some(i => i.fixed === f.id))
+      .map(f => ({due:dueDate(p,f.day), name:`${f.name} · ${f.pay}`, amount:f.amount, late:true})),
+    ...m.bills.filter(b => b.due >= now && b.amount > 0).map(b => ({due:b.due, name:`💳 ${b.card} 카드값`, amount:b.amount}))
+  ].filter(r => r.due <= limit).sort((a,b) => a.due.localeCompare(b.due));
+  $("soonCard").hidden = !rows.length;
+  $("soonList").replaceChildren(...rows.map(r => {
+    const line = el("div",null,"line");
+    const when = r.due === now ? "오늘" : r.late && r.due < now ? `${md(r.due)} 지남` : md(r.due);
+    line.append(el("span", `${when} · ${r.name}`), el("b", won(r.amount)));
+    return line;
+  }));
+}
+
+// 지금 기간이면 지난 기간의 같은 날까지만 견준다. 고정 지출은 뺀다.
+function renderCompare(p){
+  const now = today(), prev = periodFor(addDays(p.start,-1));
+  const current = inPeriod(p, now);
+  const cut = current ? addDays(prev.start, daysBetween(p.start, now) + 1) : prev.end;
+  const mine = periodItems(p).filter(i => !i.fixed && (!current || i.date <= now));
+  const before = periodItems(prev).filter(i => !i.fixed && i.date < cut);
+  $("compareCard").hidden = !before.length;
+  const diff = sum(mine) - sum(before);
+  const rows = [[current ? "이번 (오늘까지)" : "이 기간", won(sum(mine))], [current ? "지난번 같은 날까지" : "그 전 기간", won(sum(before))]];
+  const grown = CATS.map(c => [c, sum(mine.filter(i => catOf(i.cat) === c)) - sum(before.filter(i => catOf(i.cat) === c))])
+    .filter(([,n]) => n > 0).sort((a,b) => b[1] - a[1])[0];
+  if (grown) rows.push([`가장 많이 늘어난 곳 ${grown[0][1]} ${grown[0][2]}`, "+" + won(grown[1])]);
+  const result = el("p", !diff ? "똑같이 썼어." : diff < 0 ? `👏 ${won(-diff)} 덜 썼어!` : `${won(diff)} 더 썼어.`, "say");
+  stats($("compare"), rows);
+  $("compare").append(result);
+}
+
+// 가족에게 보낼 요약. 메모는 넣지 않는다.
+function summaryText(){
+  const p = periodFor(viewDate), m = summary(p), list = periodItems(p);
+  const out = [`🌱 화분 가계부 ${md(p.start)} ~ ${md(addDays(p.end,-1))}`];
+  if (p.salary) out.push(`받은 돈 ${won(p.salary.amount)}`);
+  m.bills.forEach(b => out.push(`${b.card} 카드값(${md(b.due)}) ${won(b.amount)}`));
+  out.push(`고정 지출 나간 돈 ${won(m.fixedPaid)}`);
+  if (p.end > today()) out.push(`고정 지출 나갈 돈 ${won(m.fixedWait)}`);
+  out.push(`그 밖에 쓴 돈 ${won(m.used)}`);
+  if (p.salary) out.push(m.left < 0 ? `💦 모자란 돈 ${won(-m.left)}` : `남은 돈 ${won(m.left)}`);
+  if (m.nextBill) out.push(`다음 카드값(지금까지) ${won(m.nextBill)}`);
+  const byCat = CATS.map(c => [c, sum(list.filter(i => !i.fixed && catOf(i.cat) === c))]).filter(([,n]) => n).sort((a,b) => b[1] - a[1]).slice(0,3);
+  if (byCat.length) out.push("", "많이 쓴 곳 (카드 사용 포함)", ...byCat.map(([c,n]) => `${c[1]} ${c[2]} ${won(n)}`));
+  return out.join("\n");
 }
 
 let payId = null;
@@ -533,6 +701,9 @@ function stats(box, rows){
 
 function renderList(){
   const list = periodItems(periodFor(viewDate));
+  renderCompare(periodFor(viewDate));
+  $("shareText").hidden = true;
+  $("shareMsg").textContent = "합계만 보내. 메모는 빠져.";
   const group = (keyFn, labelFn) => {
     const g = {}; list.forEach(i => g[keyFn(i)] = (g[keyFn(i)] || 0) + i.amount);
     return Object.entries(g).sort((a,b) => b[1]-a[1]).map(([k,v]) => [labelFn(k), won(v)]);
@@ -589,7 +760,7 @@ function renderSettings(){
 
 function show(name){
   tab = name;
-  ["home","write","fixed","list","settings"].forEach(s => $(s).hidden = s !== name);
+  ["home","help","write","fixed","list","settings"].forEach(s => $(s).hidden = s !== name);
   document.querySelectorAll("nav button").forEach(b => b.dataset.tab === name ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   $("periodNav").hidden = !["home","fixed","list"].includes(name);
   const p = periodFor(viewDate);
@@ -704,9 +875,27 @@ $("import").onchange = async e => {
   e.target.value = "";
 };
 
+$("soonGo").onclick = () => { resetFixed(); show("fixed"); };
+// 공유 창 → 복사 → 직접 복사 순서로 시도한다.
+$("share").onclick = async () => {
+  const text = summaryText();
+  if (navigator.share){
+    try { await navigator.share({text}); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(text); $("shareMsg").textContent = "복사했어. 카톡에 붙여 넣어."; }
+  catch {
+    $("shareText").value = text; $("shareText").hidden = false; $("shareText").select();
+    $("shareMsg").textContent = "아래 글을 길게 눌러 복사해.";
+  }
+};
+$("helpOpen").onclick = () => show("help");
+$("helpClose").onclick = () => show("home");
+
 resetForm();
 resetFixed();
-show("home");
+// 아직 아무것도 적지 않았으면 사용법부터 보여준다.
+show(data.items.length || data.salaries.length || data.fixed.length ? "home" : "help");
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
