@@ -16,7 +16,7 @@ function status(text){ $("syncStatus").textContent = text; $("syncError").textCo
 let pending = false;
 function refresh(){
   const typing = document.activeElement && document.activeElement.closest("main") && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
-  if (typing || (tab === "home" && (!$("payForm").hidden || !$("balForm").hidden))){ pending = true; return; }
+  if (typing || (tab === "home" && (!$("payForm").hidden || !$("balForm").hidden || !$("loanForm").hidden))){ pending = true; return; }
   pending = false;
   if (tab === "home") renderHome();
   if (tab === "fixed") renderFixed();

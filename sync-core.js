@@ -1,6 +1,6 @@
 // 둘이 쓰는 가계부 맞추기. 저장 서비스(backend)를 몰라도 되게 만들었다.
 // backend.watch(경로, 콜백, 실패콜백), backend.set(경로, id, 값), backend.remove(경로, id)
-export const LISTS = ["items", "salaries", "fixed", "bills", "sent"];
+export const LISTS = ["items", "salaries", "fixed", "bills", "sent", "loans"];
 const SETTINGS = ["payday", "pays", "credit", "offset"];
 
 // 키 순서가 달라도 같은 값이면 같은 글자가 되게 한다.

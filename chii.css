@@ -115,4 +115,18 @@ nav button[aria-current="page"]{box-shadow:0 3px 0 var(--line)}
 .cheer{position:fixed;left:50%;bottom:92px;translate:-50% 0;z-index:15;display:flex;align-items:center;gap:8px;background:#fff;border:3px solid var(--line);border-radius:999px;padding:4px 18px 4px 6px;white-space:nowrap;box-shadow:0 6px 18px rgba(90,63,69,.25);pointer-events:none}
 .cheer .actor{width:56px;height:60px}
 .fall.confetti{position:fixed;z-index:14}
-@media (prefers-reduced-motion:reduce){.friend,.actor,.tear,.mark,.monster,.guard,.fall span,.bolt,.scene::before,.scene[data-danger] .friend{animation:none!important}}
+/* BAD 춤: 웅크렸다가 가슴을 앞으로 튕긴다 */
+.dance{position:fixed;inset:0;z-index:16;width:100%;display:flex;align-items:center;justify-content:center;padding:16px;border:0;border-radius:0;background:rgba(40,16,32,.86);color:#fff}
+.dance:active{transform:none}
+.dance .floor{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:420px}
+.dance .word{font-size:72px;letter-spacing:6px;color:#ff7fa8;text-shadow:0 0 18px #ff2f74,0 5px 0 #8a1f45;animation:beat .6s ease-in-out infinite}
+.dance .crew{display:flex;justify-content:center;align-items:flex-end;width:100%;height:170px}
+.dancer{display:block;width:29%;height:112px;transform-origin:50% 100%;animation:chestpop 1.2s cubic-bezier(.3,1.6,.5,1) infinite}
+.dancer:nth-child(2){width:42%;height:158px;position:relative;z-index:1}
+.dancer:nth-child(3){animation-name:chestpopr}
+.dance .praise{font-size:20px}
+.dance .tap{font-size:13px;opacity:.7}
+@keyframes beat{50%{scale:1.12}}
+@keyframes chestpop{0%,100%{transform:none}15%{transform:scale(1.1,.86) rotate(-6deg)}28%{transform:translateY(-16px) scale(.94,1.18) rotate(5deg)}40%{transform:none}55%{transform:scale(1.1,.86) rotate(-6deg)}68%{transform:translateY(-16px) scale(1.16,1.16) rotate(5deg)}82%{transform:translateX(-9px) rotate(-10deg)}}
+@keyframes chestpopr{0%,100%{transform:none}15%{transform:scale(1.1,.86) rotate(6deg)}28%{transform:translateY(-16px) scale(.94,1.18) rotate(-5deg)}40%{transform:none}55%{transform:scale(1.1,.86) rotate(6deg)}68%{transform:translateY(-16px) scale(1.16,1.16) rotate(-5deg)}82%{transform:translateX(9px) rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){.dancer,.dance .word,.friend,.actor,.tear,.mark,.monster,.guard,.fall span,.bolt,.scene::before,.scene[data-danger] .friend{animation:none!important}}

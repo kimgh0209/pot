@@ -161,7 +161,24 @@ function chiiDanger(level){
   }
   say.textContent = CAST[level].shout;
 }
-// 잘 적었을 때와 월급 받았을 때의 축하
+// 잘하고 있을 때 셋이 나와서 추는 BAD 춤(가슴 튕기기). 음악은 넣지 않는다. 누르면 닫힌다.
+let danceTimer;
+function chiiDance(text){
+  document.querySelectorAll(".cheer, .confetti, .dance").forEach(e => e.remove());
+  clearTimeout(danceTimer);
+  const box = document.createElement("button"), crew = span("crew"), floor = span("floor");
+  box.type = "button"; box.className = "dance";
+  box.setAttribute("aria-label", `${text} 누르면 닫혀`);
+  [1, 0, 2].forEach(i => { const d = span("dancer"); d.append(chiiImage(i)); crew.append(d); });
+  floor.append(span("word", "BAD"), crew, span("praise", text), span("tap", "누르면 닫혀"));
+  const stars = rain(24, "⭐", "sparkle");
+  [...stars.children].forEach((d, n) => d.textContent = ["⭐","✨","🎀","💖"][n % 4]);
+  box.append(stars, floor);
+  box.onclick = () => box.remove();
+  document.body.append(box);
+  danceTimer = setTimeout(() => box.remove(), 4200);
+}
+// 적었을 때의 짧은 응원
 function chiiCheer(text, big){
   document.querySelectorAll(".cheer, .confetti").forEach(e => e.remove());
   const pop = span("cheer");
