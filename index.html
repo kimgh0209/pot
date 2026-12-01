@@ -148,8 +148,8 @@
           <li><b>⚙️ 설정</b>에서 쓰는 카드를 추가해.</li>
           <li>신용카드는 <b>카드 결제 방식</b>에서 <b>신용 · 다음 달 1일</b>을 골라. 체크카드는 그대로 두면 돼.</li>
           <li><b>📌 고정</b>에 매달 나가는 돈을 등록해.</li>
-          <li>이번 달에 이미 나간 고정 지출은 <b>나갔어</b>(카드는 <b>결제됐어</b>)를 눌러 표시해.</li>
-          <li>마지막으로 <b>🪴 화분 → 통장 잔액 맞추기</b>에 지금 생활 통장 잔액을 적어.</li>
+          <li>마지막으로 <b>🪴 화분 → 통장 잔액 맞추기</b>에 지금 생활 통장 잔액을 적어. 이미 낸 카드값이나 고정비가 보이면 <b>다 냈어</b>를 체크해.</li>
+          <li>지난달 기록은 안 적어도 돼. 오늘부터 쓴 것만 적으면 돼.</li>
         </ol>
       </details>
       <details>
@@ -303,7 +303,11 @@
       <form id="balForm" novalidate hidden style="margin-bottom:12px">
         <label for="balAmount" style="margin-top:0">지금 생활 통장에 있는 돈</label>
         <input id="balAmount" inputmode="numeric" placeholder="0원" autocomplete="off">
-        <p class="sub">이미 갚은 카드값과 나간 고정비를 먼저 눌러 표시한 뒤에 맞춰. 숫자가 어긋나면 언제든 다시 맞추면 돼.</p>
+        <div id="balDoneBox" hidden>
+          <label class="check"><input type="checkbox" id="balDone"> 아래 돈은 이미 다 냈어</label>
+          <p class="sub" id="balDoneList" style="white-space:pre-line"></p>
+        </div>
+        <p class="sub">지금 통장 금액을 적으면 그 금액부터 시작해. 이미 낸 돈이 보이면 체크해. 숫자가 어긋나면 언제든 다시 맞추면 돼.</p>
         <p class="sub" id="balError" role="alert"></p>
         <button class="primary">맞추기</button>
         <button type="button" id="balCancel" style="width:100%;margin-top:8px">취소</button>
@@ -796,13 +800,27 @@ function renderSoon(p, m){
 }
 
 // 고정 지출이 나간 것으로 기록한다.
-function markPaid(f,p,paidOn){
+function paidItem(f,p,paidOn){
   const now = today(), due = dueDate(p,f.day);
   const date = paidOn || (due < now ? due : inPeriod(p, now) ? now : due);
   // 둘이 동시에 눌러도 한 번만 기록되게 id를 정해 둔다.
   const id = `fx-${f.id}-${due}`;
-  data.items = [...data.items.filter(i => i.id !== id), {id, fixed:f.id, amount:f.amount, date, cat:f.cat, pay:f.pay, mood:"", memo:f.name}];
+  return {id, fixed:f.id, amount:f.amount, date, cat:f.cat, pay:f.pay, mood:"", memo:f.name};
+}
+function markPaid(f,p,paidOn){
+  const item = paidItem(f,p,paidOn);
+  data.items = [...data.items.filter(i => i.id !== item.id), item];
   persist();
+}
+// 통장 잔액을 맞출 때 한꺼번에 "냈어"로 표시할 수 있는 것: 안 갚은 지난달 카드값과 오늘까지의 통장 고정비.
+// 직접 결제해야 하는 알림 항목은 넣지 않는다.
+function unpaidNow(){
+  const now = today(), p = periodFor(now);
+  return {
+    p,
+    bills: periodBills(p).filter(b => !b.sent && b.amount > 0),
+    fixed: data.fixed.filter(f => !isCredit(f.pay) && !f.remind && dueDate(p,f.day) <= now && !periodItems(p).some(i => i.fixed === f.id))
+  };
 }
 
 // 알림을 켠 고정 지출은 결제할 때까지 지금 기간의 맨 위에 남는다.
@@ -1108,6 +1126,13 @@ $("payOpen").onclick = () => {
 $("payCancel").onclick = () => show("home");
 $("balOpen").onclick = () => {
   $("balAmount").value = ""; $("balError").textContent = "";
+  const u = unpaidNow();
+  $("balDone").checked = false;
+  $("balDoneBox").hidden = !u.bills.length && !u.fixed.length;
+  $("balDoneList").textContent = [
+    ...u.bills.map(b => `💳 ${b.card} 지난달 카드값 ${won(b.amount)}`),
+    ...u.fixed.map(f => `📌 ${f.name} ${won(f.amount)} (${md(dueDate(u.p, f.day))})`)
+  ].join("\n");
   $("balForm").hidden = false; $("balOpen").hidden = true;
   $("balAmount").focus();
 };
@@ -1115,9 +1140,15 @@ $("balCancel").onclick = () => show("home");
 $("balForm").onsubmit = e => {
   e.preventDefault();
   if (!/\d/.test($("balAmount").value)) return $("balError").textContent = "잔액을 적어 줘. 없으면 0이라고 적어.";
-  const before = data.offset;
+  const before = {offset:data.offset, items:data.items, sent:data.sent};
+  if ($("balDone").checked){
+    const u = unpaidNow(), paid = u.fixed.map(f => paidItem(f, u.p));
+    data.sent = [...data.sent, ...u.bills.map(b => ({id:b.id, amount:b.amount, date:today()}))];
+    data.items = [...data.items.filter(i => !paid.some(x => x.id === i.id)), ...paid];
+  }
+  // 낸 것을 표시한 다음에 계산해야 적은 금액이 그대로 통장 잔액이 된다.
   data.offset = num($("balAmount").value) - rawBalance();
-  if (!persist()){ data.offset = before; return $("balError").textContent = "저장하지 못했어."; }
+  if (!persist()){ Object.assign(data, before); return $("balError").textContent = "저장하지 못했어."; }
   show("home");
 };
 $("payForm").onsubmit = e => {
