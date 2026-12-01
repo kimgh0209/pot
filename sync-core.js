@@ -1,7 +1,7 @@
 // 둘이 쓰는 가계부 맞추기. 저장 서비스(backend)를 몰라도 되게 만들었다.
 // backend.watch(경로, 콜백, 실패콜백), backend.set(경로, id, 값), backend.remove(경로, id)
 export const LISTS = ["items", "salaries", "fixed", "bills", "sent"];
-const SETTINGS = ["payday", "pays", "credit"];
+const SETTINGS = ["payday", "pays", "credit", "offset"];
 
 // 키 순서가 달라도 같은 값이면 같은 글자가 되게 한다.
 const stable = v => JSON.stringify(v, (k, x) => x && typeof x === "object" && !Array.isArray(x)
@@ -30,7 +30,7 @@ export function createSync({backend, getData, setData, clean, onRemote, onReady,
     }, onError));
     backend.watch("settings", (docs, fromCache) => {
       const remote = docs[0];
-      const next = clean({...getData(), ...(remote || {payday: 21, pays: [], credit: {}})});
+      const next = clean({...getData(), ...(remote || {payday: 21, pays: [], credit: {}, offset: null})});
       knownSettings = stable(settingsOf(next));
       setData(next);
       arrived("settings", trustCache || !fromCache);
@@ -69,6 +69,7 @@ export function mergeLocal(shared, local){
   });
   out.pays = [...new Set([...shared.pays, ...local.pays])];
   out.credit = {...local.credit, ...shared.credit};
+  out.offset = shared.offset ?? local.offset;
   if (!shared.salaries.length && !shared.fixed.length) out.payday = local.payday;
   return out;
 }
