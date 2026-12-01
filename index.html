@@ -131,9 +131,9 @@
   <header class="row between">
     <h1>🌱 진아의 화분</h1>
     <div class="row" id="periodNav">
-      <button id="prev" aria-label="이전 기간">‹</button>
+      <button id="prev" aria-label="이전 달">‹</button>
       <b id="periodLabel"></b>
-      <button id="next" aria-label="다음 기간">›</button>
+      <button id="next" aria-label="다음 달">›</button>
     </div>
   </header>
 
@@ -154,9 +154,8 @@
       <details>
         <summary>월급날에 할 일</summary>
         <ol>
-          <li><b>🪴 화분 → 월급 받았어</b>에 생활 통장으로 들어온 금액과 날짜를 적어.</li>
-          <li>카드별 청구 금액을 확인해. 다른 가족이 내는 카드라면 금액을 알려 달라고 해.</li>
-          <li><b>📌 고정</b> 맨 위 카드값 칸에 <b>실제 금액</b>을 적어.</li>
+          <li><b>🪴 화분 → 월급 받았어</b>에 생활 통장으로 들어온 금액과 날짜를 적어. <b>그 달 1일~말일</b>의 월급이 돼.</li>
+          <li><b>📌 고정</b> 맨 위 카드값 칸(지난달에 쓴 것)에 <b>실제 청구 금액</b>을 적어.</li>
           <li>카드값을 보내고 <b>보냈어</b>를 눌러.</li>
           <li>고정 지출도 보낸 것마다 <b>나갔어</b>를 눌러.</li>
           <li><b>🪴 화분</b>에서 <b>💦 모자란 돈</b>이 나오는지 확인해. 모자라면 그날 가족과 같이 정해.</li>
@@ -165,11 +164,11 @@
       <details>
         <summary>🚨 위험 알람</summary>
         <ul>
-          <li><b>빨간 알람 · 마이너스</b>: 쓸 수 있는 돈을 넘었어.</li>
+          <li><b>빨간 알람 · 마이너스</b>: 이번 달에 쓸 수 있는 돈을 넘었어.</li>
           <li><b>빨간 알람 · 거의 다 씀</b>: 쓸 수 있는 돈이 15% 이하로 남았어.</li>
-          <li><b>빨간 알람 · 다음 달 위험</b>: 같은 월급이면 다음 고정 지출과 카드값이 모자라.</li>
           <li><b>노란 경고</b>: 남은 날짜에 비해 빨리 쓰고 있어.</li>
-          <li><b>월급 받았어</b>를 적어야 감지돼. 앱을 열었을 때와 쓴 돈을 적을 때 알려 줘. 앱을 닫아 둔 동안에는 알리지 못해.</li>
+          <li>월급을 받기 전에는 <b>지난번 월급 금액</b>으로 계산해. 월급을 한 번도 안 적었으면 알 수 없어.</li>
+          <li>앱을 열었을 때와 쓴 돈을 적을 때 알려 줘. 앱을 닫아 둔 동안에는 알리지 못해.</li>
         </ul>
       </details>
       <details>
@@ -191,11 +190,13 @@
         <summary>카드값 다루기</summary>
         <ul>
           <li>설정에서 결제일을 고른 카드만 카드값 칸이 생겨.</li>
+          <li><b>📌 고정</b>의 카드값은 <b>지난달에 쓴 것</b>이야. 실제 금액을 적으면 지난달 계산도 그 금액으로 바뀌어.</li>
           <li><b>가족카드</b>처럼 같이 쓰는 카드는 내가 적은 것만 계산돼. <b>청구 금액을 꼭 적어.</b></li>
           <li>가끔만 쓰는 카드도 쓸 때마다 그 카드로 기록해.</li>
           <li>대출처럼 카드에서 매달 나가는 돈은 <b>📌 고정</b>에 그 카드로 <b>한 번만</b> 등록해.</li>
           <li><b>보냈어</b>를 누르면 금액이 고정되고 <b>곧 나갈 돈</b>에서 사라져. 잘못 눌렀으면 두 번 눌러 취소하고 다시 적어.</li>
         </ul>
+      </details>
       <details>
         <summary>매달 나가는 돈 등록하기</summary>
         <ul>
@@ -221,19 +222,20 @@
       <details>
         <summary>숫자 읽는 법</summary>
         <ul>
-          <li><b>더 쓸 수 있는 돈</b>: 받은 돈에서 고정으로 나갈 돈, 이번 카드값, 이미 쓴 돈을 뺀 금액이야.</li>
+          <li>가계부 한 달은 <b>1일부터 말일까지</b>야.</li>
+          <li><b>더 쓸 수 있는 돈</b>: 그 달에 받은 월급에서, 그 달에 쓴 돈(카드 포함)과 나갈 고정 지출을 뺀 금액이야.</li>
+          <li><b>월급 예상</b>: 월급을 받기 전이라 지난번 금액으로 계산한 거야.</li>
+          <li><b>이번 달에 쓴 카드값</b>: 다음 달 결제일에 나갈 돈이야. 이미 이번 달에서 뺐어.</li>
           <li><b>💦 모자란 돈</b>이 나오면 그만큼 돈이 부족하다는 뜻이야.</li>
           <li><b>⏰ 곧 나갈 돈</b>: 7일 안에 낼 돈과, 날짜가 지났는데 아직 안 누른 카드값·고정 지출이야.</li>
-          <li><b>다음 월급에서 낼 카드값</b>: 다음 결제 때 낼 금액이야. 쓸 때마다 늘어.</li>
           <li><b>화분</b>: 기록한 날이 3일, 7일, 14일, 30일이 되면 자라. 돈을 빨리 쓰면 표정이 달라져.</li>
-          <li>신용카드는 1일부터 말일까지 쓴 돈이 <b>다음 달 결제일</b>에 나가. 그때의 월급에서 빼.</li>
-          <li>지난달에 남은 돈은 자동으로 넘어오지 않아. 쓰려면 받은 돈에 더해서 적어.</li>
+          <li>지난달에 남은 돈은 자동으로 넘어오지 않아.</li>
         </ul>
       </details>
       <details>
-        <summary>통장 잔액과 맞춰보기</summary>
-        <p><b>통장 잔액 − 아직 안 나간 통장 고정 지출 − 아직 안 보낸 카드값</b>이 <b>더 쓸 수 있는 돈</b>과 비슷하면 맞아.</p>
-        <p>차이가 크면 빠뜨린 기록이 있는지 봐. 지난달에 남은 돈을 받은 돈에 더하지 않았다면 그만큼도 차이가 나.</p>
+        <summary>통장 잔액과 다른 이유</summary>
+        <p>가계부는 <b>쓴 날</b>을 기준으로 해. 카드값은 다음 달에 통장에서 나가고 월급은 21일쯤 들어오니까, 통장 잔액과 <b>더 쓸 수 있는 돈</b>은 같지 않아.</p>
+        <p>대신 통장 내역에 있는데 가계부에 없는 지출이 있는지 확인해.</p>
       </details>
       <details>
         <summary>가계부가 처음이라면</summary>
@@ -248,8 +250,8 @@
       <details>
         <summary>돌아보고 같이 보기</summary>
         <ul>
-          <li><b>📒 내역</b>의 <b>지난 기간과 비교</b>에서 더 썼는지 덜 썼는지 볼 수 있어. 지난 기록이 쌓이면 나타나.</li>
-          <li><b>이번 기간 요약 보내기</b>를 누르면 합계를 카톡 등으로 보낼 수 있어.</li>
+          <li><b>📒 내역</b>의 <b>지난달과 비교</b>에서 더 썼는지 덜 썼는지 볼 수 있어. 지난달 기록이 있으면 나타나.</li>
+          <li><b>이 달 요약 보내기</b>를 누르면 합계를 카톡 등으로 보낼 수 있어.</li>
           <li>일주일에 한 번, 같은 요일에 요약을 보내고 같이 보면 좋아.</li>
         </ul>
       </details>
@@ -290,13 +292,12 @@
       <button type="button" id="soonGo" style="width:100%;margin-top:8px">📌 고정에서 확인하기</button>
     </div>
     <div class="card" id="nextCard">
-      <div class="sub">💳 다음 월급에서 낼 카드값</div>
+      <div class="sub">💳 이번 달에 쓴 카드값 (다음 달에 결제)</div>
       <div class="big" id="nextBill"></div>
       <div class="sub" id="nextText"></div>
     </div>
     <div class="card">
       <button type="button" class="primary" id="payOpen"></button>
-      <button type="button" id="payNew" style="width:100%;margin-top:8px">💰 새 월급 받았어</button>
       <form id="payForm" novalidate hidden>
         <label for="payAmount" style="margin-top:0">받은 돈</label>
         <input id="payAmount" inputmode="numeric" placeholder="0원" autocomplete="off">
@@ -344,8 +345,8 @@
 
   <section id="fixed" hidden>
     <div class="card" id="billCard">
-      <div class="peek"><span class="mini" data-chi="4"></span><h2>💳 이번 월급에서 낼 카드값</h2></div>
-      <p class="sub">적은 내역으로 계산했어. 청구서 금액이 다르면 실제 금액을 적어 줘. 지우면 다시 계산한 금액을 써.</p>
+      <div class="peek"><span class="mini" data-chi="4"></span><h2>💳 이번 달에 낼 카드값</h2></div>
+      <p class="sub">지난달에 쓴 금액이야. 적은 내역으로 계산했어. 청구서 금액이 다르면 실제 금액을 적어 줘. 지우면 다시 계산한 금액을 써.</p>
       <div id="billList"></div>
     </div>
     <div class="card">
@@ -387,11 +388,11 @@
 
   <section id="list" hidden>
     <div class="card">
-      <button type="button" class="primary" id="share">📤 이번 기간 요약 보내기</button>
+      <button type="button" class="primary" id="share">📤 이 달 요약 보내기</button>
       <p class="sub" id="shareMsg" role="status" style="margin:8px 0 0">합계만 보내. 메모는 빠져.</p>
       <textarea id="shareText" rows="9" readonly hidden></textarea>
     </div>
-    <div class="card" id="compareCard"><div class="peek"><span class="mini" data-chi="3"></span><h2>지난 기간과 비교</h2></div><div id="compare"></div></div>
+    <div class="card" id="compareCard"><div class="peek"><span class="mini" data-chi="3"></span><h2>지난달과 비교</h2></div><div id="compare"></div></div>
     <div class="card"><h2>카드별</h2><div id="byPay"></div></div>
     <div class="card"><h2>어디에 썼나</h2><div id="byCat"></div></div>
     <div class="card"><h2>마음 돌아보기</h2><div id="byMood"></div></div>
@@ -496,7 +497,7 @@ const allPays = () => [...new Set([...BASE_PAYS, ...data.pays, ...data.items.map
 const catOf = id => CATS.find(c => c[0] === id) || CATS[CATS.length-1];
 const sum = list => list.reduce((a,i) => a + i.amount, 0);
 
-// ---- 월급 기간 ----
+// ---- 기간: 1일부터 말일까지 ----
 const toDate = s => new Date(s + "T00:00");
 const addDays = (s,n) => { const d = toDate(s); d.setDate(d.getDate()+n); return fmt(d); };
 const daysBetween = (a,b) => Math.round((toDate(b) - toDate(a)) / 86400000);
@@ -509,27 +510,14 @@ function paydayOf(y,m){
   else if (d.getDay() === 0) d.setDate(d.getDate()-2);
   return fmt(d);
 }
-const paydaysAround = s => { const d = toDate(s); return [-2,-1,0,1,2,3].map(n => paydayOf(d.getFullYear(), d.getMonth()+n)); };
-// 월급을 며칠 일찍 받아도 바로 며칠 뒤가 다음 월급날이 되지 않게 10일을 띄운다.
-const nextPayday = start => paydaysAround(start).find(p => p > addDays(start,10));
-// 기간은 start부터 end 전날까지. 실제로 받은 날이 있으면 그날이 기준이다.
+// 기간은 start(1일)부터 end(다음 달 1일) 전날까지. 월급은 그 달에 받은 것이다.
 function periodFor(date){
-  const sals = [...data.salaries].sort((a,b) => a.date.localeCompare(b.date));
-  const s = sals.filter(x => x.date <= date).pop();
-  const n = sals.find(x => x.date > date);
-  if (s){
-    if (n && daysBetween(s.date, n.date) <= 45) return {start:s.date, end:n.date, salary:s};
-    let end = nextPayday(s.date);
-    if (n && n.date < end) end = n.date;
-    if (date < end) return {start:s.date, end, salary:s};
-  }
-  const around = paydaysAround(date);
-  let start = around.filter(p => p <= date).pop();
-  let end = around.find(p => p > date);
-  if (s && nextPayday(s.date) > start) start = nextPayday(s.date);
-  if (n && n.date < end) end = n.date;
-  return {start, end, salary:null};
+  const d = toDate(date);
+  const start = fmt(new Date(d.getFullYear(), d.getMonth(), 1)), end = fmt(new Date(d.getFullYear(), d.getMonth()+1, 1));
+  const salary = data.salaries.filter(x => x.date >= start && x.date < end).sort((a,b) => a.date.localeCompare(b.date)).pop() || null;
+  return {start, end, salary};
 }
+const monthName = p => `${toDate(p.start).getFullYear()}년 ${toDate(p.start).getMonth()+1}월`;
 const inPeriod = (p,date) => date >= p.start && date < p.end;
 const periodItems = p => data.items.filter(i => inPeriod(p, i.date));
 // 이 기간 안에서 고정 지출이 나가는 날
@@ -560,31 +548,38 @@ function bill(card, month){
   const sent = data.sent.find(s => s.id === id);
   return {id, card, month, estimate, actual, sent, amount: sent ? sent.amount : actual ? actual.amount : estimate};
 }
-// 이 월급 기간에 결제일이 들어오는 카드값
+// 이 달에 결제일이 있는 카드값 (지난달에 쓴 것)
 function periodBills(p){
-  const out = [], s = toDate(p.start);
-  Object.entries(data.credit).forEach(([card,day]) => {
-    for (let n = -1; n <= 2; n++){
-      const m = new Date(s.getFullYear(), s.getMonth()+n, 1);
-      const due = billDate(day, m.getFullYear(), m.getMonth());
-      if (inPeriod(p, due)) out.push({...bill(card, fmt(new Date(m.getFullYear(), m.getMonth()-1, 1)).slice(0,7)), due});
-    }
-  });
-  return out.sort((a,b) => a.due.localeCompare(b.due));
+  const s = toDate(p.start), last = fmt(new Date(s.getFullYear(), s.getMonth()-1, 1)).slice(0,7);
+  return Object.entries(data.credit)
+    .map(([card,day]) => ({...bill(card, last), due:billDate(day, s.getFullYear(), s.getMonth())}))
+    .sort((a,b) => a.due.localeCompare(b.due));
 }
+// 이 달에 쓴 카드값 (다음 달 결제일에 나간다)
+function monthCards(p){
+  const s = toDate(p.start);
+  return Object.entries(data.credit)
+    .map(([card,day]) => ({...bill(card, p.start.slice(0,7)), due:billDate(day, s.getFullYear(), s.getMonth()+1)}))
+    .filter(b => b.amount > 0).sort((a,b) => a.due.localeCompare(b.due));
+}
+// 이 달 월급에서 이 달 1일~말일에 쓴 돈을 뺀다. 카드로 쓴 돈도 쓴 달에 뺀다.
 function summary(p){
-  const list = periodItems(p).filter(i => !isCredit(i.pay));
-  const paidFixed = list.filter(i => i.fixed), spent = list.filter(i => !i.fixed);
+  const list = periodItems(p), plain = list.filter(i => !isCredit(i.pay));
+  const paidFixed = plain.filter(i => i.fixed), used = sum(plain.filter(i => !i.fixed));
   const direct = data.fixed.filter(f => !isCredit(f.pay));
-  // 지난 기간은 실제로 나간 것만, 지금과 앞으로의 기간은 아직 안 나간 고정 지출도 빼 둔다.
+  // 지난달은 실제로 나간 것만, 이번 달과 앞으로는 아직 안 나간 고정 지출도 빼 둔다.
   const waiting = p.end <= today() ? [] : direct.filter(f => !paidFixed.some(i => i.fixed === f.id));
-  const fixedPaid = sum(paidFixed), fixedWait = sum(waiting), used = sum(spent);
-  const bills = periodBills(p), billTotal = sum(bills);
-  const free = p.salary ? p.salary.amount - fixedPaid - fixedWait - billTotal : null;
-  const nextBill = sum(periodBills(periodFor(p.end)));
-  // 같은 월급을 받는다고 보고, 다음 달 고정 지출과 카드값을 뺀 돈
-  const nextRoom = p.salary ? p.salary.amount - sum(direct) - nextBill : null;
-  return {spent, fixedPaid, fixedWait, used, bills, billTotal, nextBill, nextRoom, free, left: free === null ? null : free - used};
+  const fixedPaid = sum(paidFixed), fixedWait = sum(waiting);
+  const cards = monthCards(p), billTotal = sum(cards), due = periodBills(p);
+  // 월급을 받기 전에는 지난번 월급만큼 들어온다고 보고 계산한다.
+  const last = data.salaries.filter(x => x.date < p.start).sort((a,b) => a.date.localeCompare(b.date)).pop();
+  const income = p.salary ? p.salary.amount : last && p.end > today() ? last.amount : null;
+  const expected = !p.salary && income !== null;
+  const spent = list.filter(i => !i.fixed), variable = sum(spent);
+  const left = income === null ? null : income - fixedPaid - fixedWait - billTotal - used;
+  // 고정 지출을 빼고 이번 달에 자유롭게 쓸 수 있었던 돈
+  const room = left === null ? null : left + variable;
+  return {spent, variable, fixedPaid, fixedWait, used, cards, billTotal, due, income, expected, left, room};
 }
 
 function el(tag, text, cls){ const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
@@ -660,10 +655,9 @@ function renderHome(){
   const length = daysBetween(p.start, p.end);
   const passed = isNow ? daysBetween(p.start, now) + 1 : past ? length : 0;
   let mood = "happy", say = "천천히 가자. 월급 받으면 알려 줘!";
-  if (p.salary){
+  if (m.income !== null){
     if (m.left < 0){ mood = "sad"; say = "쓸 수 있는 돈을 넘었어… 남은 날은 조금만 아끼자."; }
-    else if (!past && m.nextRoom < 0){ mood = "sad"; say = "카드를 많이 썼어. 다음 월급이 모자랄 것 같아."; }
-    else if (m.used > m.free * passed / length){ mood = "ok"; say = "쓰는 속도가 조금 빨라. 한 번만 더 생각해 보기!"; }
+    else if (m.variable > m.room * passed / length){ mood = "ok"; say = "쓰는 속도가 조금 빨라. 한 번만 더 생각해 보기!"; }
     else say = "아주 잘하고 있어. 나 쑥쑥 클게!";
   }
   $("plant").innerHTML = plantSVG(level, mood);
@@ -672,54 +666,54 @@ function renderHome(){
   $("say").textContent = say;
   renderFriends(level, mood);
 
-  const short = p.salary && m.left < 0;
-  $("bigLabel").textContent = !p.salary ? "이 기간에 나간 돈" : short ? "💦 모자란 돈" : past ? "이때 남긴 돈" : "더 쓸 수 있는 돈";
-  $("total").textContent = p.salary ? won(Math.abs(m.left)) : won(m.used + m.fixedPaid + m.billTotal);
+  const known = m.income !== null, short = known && m.left < 0;
+  $("bigLabel").textContent = !known ? "이 달에 쓴 돈" : short ? "💦 모자란 돈" : past ? "이 달에 남긴 돈"
+    : m.expected ? "더 쓸 수 있는 돈 (월급 예상)" : "더 쓸 수 있는 돈";
+  $("total").textContent = known ? won(Math.abs(m.left)) : won(m.used + m.fixedPaid + m.billTotal);
   renderSoon(p, m);
   renderRemind(p);
   renderDanger(p);
-  $("bar").hidden = !p.salary;
+  $("bar").hidden = !known;
   const fill = $("bar").firstElementChild;
-  fill.style.width = !p.salary ? "0" : (m.free > 0 ? Math.min(100, m.used / m.free * 100) : 100) + "%";
-  fill.className = p.salary && m.left < 0 ? "over" : "";
-  const rows = p.salary ? [["받은 돈", won(p.salary.amount)]] : [];
-  m.bills.forEach(b => rows.push([`💳 ${b.card} (${md(b.due)})${b.sent ? " ✓ 보냄" : ""}`, won(b.amount)]));
-  rows.push(["고정 · 나간 돈", won(m.fixedPaid)]);
-  if (!past) rows.push(["고정 · 나갈 돈", won(m.fixedWait)]);
-  rows.push(["그 밖에 쓴 돈", won(m.used)]);
+  fill.style.width = !known ? "0" : (m.room > 0 ? Math.min(100, m.variable / m.room * 100) : 100) + "%";
+  fill.className = short ? "over" : "";
+  const rows = known ? [[m.expected ? "예상 월급 (지난번 금액)" : "받은 돈", won(m.income)]] : [];
+  m.cards.forEach(b => rows.push([`💳 ${b.card} (${md(b.due)} 결제)`, won(b.amount)]));
+  rows.push(["통장·현금 고정 · 나간 돈", won(m.fixedPaid)]);
+  if (!past) rows.push(["통장·현금 고정 · 나갈 돈", won(m.fixedWait)]);
+  rows.push(["체크·현금으로 쓴 돈", won(m.used)]);
   $("lines").replaceChildren(...rows.map(([label,v]) => { const r = el("div",null,"line"); r.append(el("span",label), el("b",v)); return r; }));
   const text = [];
   if (isNow){
     const remain = daysBetween(now, p.end);
-    text.push(`다음 월급 예상 ${md(p.end)} (${remain}일 남음)`);
-    if (p.salary && m.left > 0) text.push(`하루에 약 ${won(Math.floor(m.left / remain))}`);
+    text.push(`이번 달 ${remain}일 남음`);
+    if (known && m.left > 0) text.push(`하루에 약 ${won(Math.floor(m.left / remain))}`);
     text.push(`오늘 쓴 돈 ${won(sum(m.spent.filter(i => i.date === now)))}`);
+    const d = toDate(p.start), payday = paydayOf(d.getFullYear(), d.getMonth());
+    if (!p.salary && payday >= now) text.push(`월급 예상일 ${md(payday)}`);
   }
   $("dayText").textContent = text.join(" · ");
-  const hasCredit = Object.keys(data.credit).length > 0;
+  const hasCredit = Object.keys(data.credit).length > 0, owed = m.due.filter(b => !b.sent && b.amount > 0);
   $("nextCard").hidden = past;
-  $("nextBill").textContent = hasCredit ? won(m.nextBill) : "";
+  $("nextBill").textContent = hasCredit ? won(m.billTotal) : "";
   $("nextText").textContent = !hasCredit ? "⚙️ 설정에서 신용카드의 결제일을 정하면 카드값을 계산해 줄게."
-    : p.salary ? `같은 월급이면 고정 지출과 카드값을 내고 ${signed(m.nextRoom)} 남아.` : "지금까지 쓴 것과 나갈 고정 지출로 계산했어.";
+    : "위에서 이미 뺀 금액이야." + (owed.length ? ` 지난달 카드값 ${won(sum(owed))}은 아직 안 보냈어. 📌 고정에서 확인해.` : "");
 
   $("payOpen").textContent = p.salary ? "월급 고치기" : "💰 월급 받았어";
-  // 다음 월급날이 가까우면 새 월급을 바로 적을 수 있게 한다.
-  $("payNew").hidden = !(p.salary && isNow && daysBetween(now, p.end) <= 7);
   $("payOpen").hidden = p.start > now;
   $("payForm").hidden = true;
 }
 
-// ---- 위험 감지: 지금 월급 기간만 본다 ----
+// ---- 위험 감지: 이번 달만 본다 ----
 function dangerNow(){
-  const now = today(), p = periodFor(now);
-  if (!p.salary) return {level:0};
-  const m = summary(p);
-  if (m.left < 0) return {level:3, title:"위험! 돈이 마이너스야!", amount:"-" + won(-m.left), text:"쓸 수 있는 돈을 넘었어. 지금은 꼭 필요한 것만!"};
-  if (m.left <= m.free * 0.15) return {level:2, title:"거의 다 썼어!", amount:`남은 돈 ${won(m.left)}`, text:`다음 월급까지 ${daysBetween(now, p.end)}일 남았어.`};
-  if (m.nextRoom < 0) return {level:2, title:"다음 달이 위험해!", amount:`${won(-m.nextRoom)} 모자람`, text:"같은 월급이면 다음 고정 지출과 카드값을 다 낼 수 없어. 카드를 멈춰!"};
+  const now = today(), p = periodFor(now), m = summary(p);
+  if (m.income === null) return {level:0};
+  const remain = daysBetween(now, p.end), guess = m.expected ? " (월급 예상 기준)" : "";
+  if (m.left < 0) return {level:3, title:"위험! 돈이 마이너스야!", amount:"-" + won(-m.left), text:`이번 달 쓸 수 있는 돈을 넘었어${guess}. 지금은 꼭 필요한 것만!`};
+  if (m.room > 0 && m.left <= m.room * 0.15) return {level:2, title:"거의 다 썼어!", amount:`남은 돈 ${won(m.left)}`, text:`이번 달이 ${remain}일 남았어${guess}.`};
   const passed = daysBetween(p.start, now) + 1, length = daysBetween(p.start, p.end);
-  if (m.used > m.free * 0.1 && m.used > m.free * passed / length)
-    return {level:1, title:"너무 빨리 쓰고 있어!", amount:`남은 돈 ${won(m.left)}`, text:`하루 ${won(Math.floor(m.left / daysBetween(now, p.end)))} 안에서 써 줘.`};
+  if (m.variable > m.room * 0.1 && m.variable > m.room * passed / length)
+    return {level:1, title:"너무 빨리 쓰고 있어!", amount:`남은 돈 ${won(m.left)}`, text:`하루 ${won(Math.floor(m.left / remain))} 안에서 써 줘${guess}.`};
   return {level:0};
 }
 function showAlarm(d){
@@ -749,7 +743,7 @@ function renderSoon(p, m){
   const rows = !inPeriod(p, now) ? [] : [
     ...data.fixed.filter(f => !f.remind && !periodItems(p).some(i => i.fixed === f.id))
       .map(f => ({due:dueDate(p,f.day), name:`${f.name} · ${f.pay}`, amount:f.amount, late:true})),
-    ...m.bills.filter(b => !b.sent && b.amount > 0).map(b => ({due:b.due, name:`💳 ${b.card} 카드값`, amount:b.amount, late:true}))
+    ...m.due.filter(b => !b.sent && b.amount > 0).map(b => ({due:b.due, name:`💳 ${b.card} 카드값`, amount:b.amount, late:true}))
   ].filter(r => r.due <= limit).sort((a,b) => a.due.localeCompare(b.due));
   $("soonCard").hidden = !rows.length;
   $("soonList").replaceChildren(...rows.map(r => {
@@ -804,7 +798,7 @@ function renderCompare(p){
   const before = periodItems(prev).filter(i => !i.fixed && i.date < cut);
   $("compareCard").hidden = !before.length;
   const diff = sum(mine) - sum(before);
-  const rows = [[current ? "이번 (오늘까지)" : "이 기간", won(sum(mine))], [current ? "지난번 같은 날까지" : "그 전 기간", won(sum(before))]];
+  const rows = [[current ? "이번 달 (오늘까지)" : "이 달", won(sum(mine))], [current ? "지난달 같은 날까지" : "그 전 달", won(sum(before))]];
   const grown = CATS.map(c => [c, sum(mine.filter(i => catOf(i.cat) === c)) - sum(before.filter(i => catOf(i.cat) === c))])
     .filter(([,n]) => n > 0).sort((a,b) => b[1] - a[1])[0];
   if (grown) rows.push([`가장 많이 늘어난 곳 ${grown[0][1]} ${grown[0][2]}`, "+" + won(grown[1])]);
@@ -817,13 +811,12 @@ function renderCompare(p){
 function summaryText(){
   const p = periodFor(viewDate), m = summary(p), list = periodItems(p);
   const out = [`🌱 화분 가계부 ${md(p.start)} ~ ${md(addDays(p.end,-1))}`];
-  if (p.salary) out.push(`받은 돈 ${won(p.salary.amount)}`);
-  m.bills.forEach(b => out.push(`${b.card} 카드값(${md(b.due)}) ${won(b.amount)}`));
-  out.push(`고정 지출 나간 돈 ${won(m.fixedPaid)}`);
-  if (p.end > today()) out.push(`고정 지출 나갈 돈 ${won(m.fixedWait)}`);
-  out.push(`그 밖에 쓴 돈 ${won(m.used)}`);
-  if (p.salary) out.push(m.left < 0 ? `💦 모자란 돈 ${won(-m.left)}` : `남은 돈 ${won(m.left)}`);
-  if (m.nextBill) out.push(`다음 카드값(지금까지) ${won(m.nextBill)}`);
+  if (m.income !== null) out.push(`${m.expected ? "예상 월급" : "받은 돈"} ${won(m.income)}`);
+  m.cards.forEach(b => out.push(`${b.card} 사용(${md(b.due)} 결제) ${won(b.amount)}`));
+  out.push(`통장·현금 고정 나간 돈 ${won(m.fixedPaid)}`);
+  if (p.end > today()) out.push(`통장·현금 고정 나갈 돈 ${won(m.fixedWait)}`);
+  out.push(`체크·현금으로 쓴 돈 ${won(m.used)}`);
+  if (m.income !== null) out.push(m.left < 0 ? `💦 모자란 돈 ${won(-m.left)}` : `남은 돈 ${won(m.left)}`);
   const byCat = CATS.map(c => [c, sum(list.filter(i => !i.fixed && catOf(i.cat) === c))]).filter(([,n]) => n).sort((a,b) => b[1] - a[1]).slice(0,3);
   if (byCat.length) out.push("", "많이 쓴 곳 (카드 사용 포함)", ...byCat.map(([c,n]) => `${c[1]} ${c[2]} ${won(n)}`));
   return out.join("\n");
@@ -835,7 +828,7 @@ function openPay(salary, date){
   $("payAmount").value = salary ? salary.amount.toLocaleString("ko-KR") : "";
   $("payDate").value = date;
   $("payError").textContent = ""; $("payDel").textContent = "삭제"; $("payDel").hidden = !salary;
-  $("payForm").hidden = false; $("payOpen").hidden = true; $("payNew").hidden = true;
+  $("payForm").hidden = false; $("payOpen").hidden = true;
 }
 
 let fixedId = null;
@@ -1021,7 +1014,7 @@ function show(name){
   document.querySelectorAll("nav button").forEach(b => b.dataset.tab === name ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   $("periodNav").hidden = !["home","fixed","list"].includes(name);
   const p = periodFor(viewDate);
-  $("periodLabel").textContent = `${md(p.start)} ~ ${md(addDays(p.end,-1))}`;
+  $("periodLabel").textContent = monthName(p);
   if (name === "home") renderHome();
   if (name === "fixed") renderFixed();
   if (name === "list") renderList();
@@ -1068,16 +1061,15 @@ $("del").onclick = e => {
 };
 
 $("payOpen").onclick = () => {
-  const p = periodFor(viewDate);
-  openPay(p.salary, p.salary ? p.salary.date : inPeriod(p, today()) ? today() : p.start);
+  const p = periodFor(viewDate), d = toDate(p.start), payday = paydayOf(d.getFullYear(), d.getMonth());
+  openPay(p.salary, p.salary ? p.salary.date : inPeriod(p, today()) || payday > today() ? today() : payday);
 };
-$("payNew").onclick = () => openPay(null, today());
 $("payCancel").onclick = () => show("home");
 $("payForm").onsubmit = e => {
   e.preventDefault();
   const amount = num($("payAmount").value), date = $("payDate").value;
   const missing = !amount ? "받은 돈을 적어 줘." : !date ? "받은 날을 골라 줘." : date > today() ? "받은 날은 오늘까지만 고를 수 있어."
-    : data.salaries.some(s => s.id !== payId && Math.abs(daysBetween(s.date, date)) <= 10) ? "그 무렵에 적은 월급이 있어. 그 기간에서 고쳐 줘." : "";
+    : data.salaries.some(s => s.id !== payId && s.date.slice(0,7) === date.slice(0,7)) ? "그 달 월급은 이미 적었어. 그 달에서 고쳐 줘." : "";
   if (missing) return $("payError").textContent = missing;
   const before = data.salaries;
   data.salaries = [...before.filter(s => s.id !== payId), {id: payId || newId(), amount, date}];

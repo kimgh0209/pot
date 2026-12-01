@@ -24,7 +24,7 @@ function refresh(){
   if (tab === "settings") renderSettings();
   if (tab === "write") renderForm();
   const p = periodFor(viewDate);
-  $("periodLabel").textContent = `${md(p.start)} ~ ${md(addDays(p.end, -1))}`;
+  $("periodLabel").textContent = monthName(p);
 }
 document.addEventListener("focusout", () => setTimeout(() => { if (pending) refresh(); }, 100));
 
