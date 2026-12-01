@@ -121,12 +121,19 @@ nav button[aria-current="page"]{box-shadow:0 3px 0 var(--line)}
 .dance .floor{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:420px}
 .dance .word{font-size:72px;letter-spacing:6px;color:#ff7fa8;text-shadow:0 0 18px #ff2f74,0 5px 0 #8a1f45;animation:beat .6s ease-in-out infinite}
 .dance .crew{display:flex;justify-content:center;align-items:flex-end;width:100%;height:170px}
-.dancer{display:block;width:29%;height:112px;transform-origin:50% 100%;animation:chestpop 1.2s cubic-bezier(.3,1.6,.5,1) infinite}
-.dancer:nth-child(2){width:42%;height:158px;position:relative;z-index:1}
-.dancer:nth-child(3){animation-name:chestpopr}
+/* 0~3.6초는 가슴 튕기기 세 번, 그 뒤 3초는 절정 마무리 */
+.dancer{display:block;width:29%;height:112px;transform-origin:50% 100%;animation:chestpop 1.2s cubic-bezier(.3,1.6,.5,1) 3,finale-l 3s ease-in-out 3.6s forwards}
+.dancer:nth-child(2){width:42%;height:158px;position:relative;z-index:1;animation:chestpop 1.2s cubic-bezier(.3,1.6,.5,1) 3,finale-m 3s ease-in-out 3.6s forwards}
+.dancer:nth-child(3){animation:chestpopr 1.2s cubic-bezier(.3,1.6,.5,1) 3,finale-r 3s ease-in-out 3.6s forwards}
+.dance::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:flash .5s ease-out 5.15s 2}
 .dance .praise{font-size:20px}
 .dance .tap{font-size:13px;opacity:.7}
 @keyframes beat{50%{scale:1.12}}
 @keyframes chestpop{0%,100%{transform:none}15%{transform:scale(1.1,.86) rotate(-6deg)}28%{transform:translateY(-16px) scale(.94,1.18) rotate(5deg)}40%{transform:none}55%{transform:scale(1.1,.86) rotate(-6deg)}68%{transform:translateY(-16px) scale(1.16,1.16) rotate(5deg)}82%{transform:translateX(-9px) rotate(-10deg)}}
 @keyframes chestpopr{0%,100%{transform:none}15%{transform:scale(1.1,.86) rotate(6deg)}28%{transform:translateY(-16px) scale(.94,1.18) rotate(-5deg)}40%{transform:none}55%{transform:scale(1.1,.86) rotate(6deg)}68%{transform:translateY(-16px) scale(1.16,1.16) rotate(-5deg)}82%{transform:translateX(9px) rotate(10deg)}}
-@media (prefers-reduced-motion:reduce){.dancer,.dance .word,.friend,.actor,.tear,.mark,.monster,.guard,.fall span,.bolt,.scene::before,.scene[data-danger] .friend{animation:none!important}}
+/* 마무리: 점점 빠르게 세 번 튕기고, 크게 웅크렸다가, 동시에 뛰어올라 포즈 */
+@keyframes finale-m{0%,16%,32%,46%{transform:none}8%{transform:scale(1.15,.82)}12%{transform:translateY(-18px) scale(.95,1.22)}24%{transform:scale(1.18,.8)}28%{transform:translateY(-24px) scale(1,1.26)}39%{transform:translateY(-30px) scale(1.15,1.28)}60%{transform:scale(1.35,.62)}72%{transform:translateY(-70px) scale(1.5) rotate(-8deg)}80%,100%{transform:translateY(-22px) scale(1.45)}}
+@keyframes finale-l{0%,16%,32%,46%{transform:none}8%{transform:scale(1.15,.82) rotate(-8deg)}12%{transform:translateY(-14px) scale(.95,1.2) rotate(8deg)}24%{transform:scale(1.18,.8) rotate(-10deg)}28%{transform:translateY(-20px) scale(1,1.22) rotate(10deg)}39%{transform:translateY(-24px) scale(1.15,1.24) rotate(-12deg)}60%{transform:scale(1.3,.66)}72%{transform:translate(-8px,-56px) scale(1.25) rotate(-28deg)}80%,100%{transform:translate(-6px,-8px) scale(1.15) rotate(-18deg)}}
+@keyframes finale-r{0%,16%,32%,46%{transform:none}8%{transform:scale(1.15,.82) rotate(8deg)}12%{transform:translateY(-14px) scale(.95,1.2) rotate(-8deg)}24%{transform:scale(1.18,.8) rotate(10deg)}28%{transform:translateY(-20px) scale(1,1.22) rotate(-10deg)}39%{transform:translateY(-24px) scale(1.15,1.24) rotate(12deg)}60%{transform:scale(1.3,.66)}72%{transform:translate(8px,-56px) scale(1.25) rotate(28deg)}80%,100%{transform:translate(6px,-8px) scale(1.15) rotate(18deg)}}
+@keyframes flash{30%{opacity:.8}}
+@media (prefers-reduced-motion:reduce){.dance::after,.dancer,.dance .word,.friend,.actor,.tear,.mark,.monster,.guard,.fall span,.bolt,.scene::before,.scene[data-danger] .friend{animation:none!important}}

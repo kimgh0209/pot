@@ -176,7 +176,7 @@ function chiiDance(text){
   box.append(stars, floor);
   box.onclick = () => box.remove();
   document.body.append(box);
-  danceTimer = setTimeout(() => box.remove(), 4200);
+  danceTimer = setTimeout(() => box.remove(), 7600);
 }
 // 적었을 때의 짧은 응원
 function chiiCheer(text, big){
