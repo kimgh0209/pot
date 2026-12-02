@@ -168,7 +168,7 @@
       </details>
       <details>
         <summary>💃 칭찬 춤</summary>
-        <p>위험 알람이 없을 때 지출을 적거나(🥲 아깝다는 빼고), 월급을 적거나, 카드값이나 비상금을 갚으면 친구들이 <b>BAD 춤</b>을 춰. 화면을 누르면 닫혀.</p>
+        <p>위험 알람이 없을 때 지출을 적거나(🥲 아깝다는 빼고), 월급을 적거나, 카드값이나 비상금을 갚으면 친구들이 <b>칭찬 춤</b>을 춰. 화면을 누르면 닫혀.</p>
       </details>
       <details>
         <summary>🚨 위험 알람</summary>
@@ -283,7 +283,7 @@
 
   <section id="home">
     <button type="button" id="helpOpen" style="width:100%;margin-top:12px">📖 사용법 보기</button>
-    <button type="button" id="danceOpen" style="width:100%;margin-top:8px">💃 BAD 춤 보기</button>
+    <button type="button" id="danceOpen" style="width:100%;margin-top:8px">💃 칭찬 춤 보기</button>
     <button type="button" class="danger" id="danger" hidden></button>
     <div class="card alert" id="remindCard">
       <div class="peek"><span class="mini" data-chi="2"></span><h2>🔔 잊지 말고 결제! (할인)</h2></div>
@@ -1352,7 +1352,7 @@ $("share").onclick = async () => {
   }
 };
 $("helpOpen").onclick = () => show("help");
-$("danceOpen").onclick = () => chiiDance("셋이서 BAD! 💖");
+$("danceOpen").onclick = () => chiiDance("셋이서 칭찬해! 💖");
 $("helpClose").onclick = () => show("home");
 
 resetForm();

@@ -170,7 +170,7 @@ function chiiDance(text){
   box.type = "button"; box.className = "dance";
   box.setAttribute("aria-label", `${text} 누르면 닫혀`);
   [1, 0, 2].forEach(i => { const d = span("dancer"); d.append(chiiImage(i)); crew.append(d); });
-  floor.append(span("word", "BAD"), crew, span("praise", text), span("tap", "누르면 닫혀"));
+  floor.append(span("word", "잘했어!"), crew, span("praise", text), span("tap", "누르면 닫혀"));
   const stars = rain(24, "⭐", "sparkle");
   [...stars.children].forEach((d, n) => d.textContent = ["⭐","✨","🎀","💖"][n % 4]);
   box.append(stars, floor);
