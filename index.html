@@ -220,6 +220,17 @@
         <p>똑같은 지출을 두 번 넘게 적으면 위에 <b>자주 쓴 것</b>이 생겨. 누르고 기록하기만 하면 돼.</p>
       </details>
       <details>
+        <summary>💵 월급 말고 들어온 돈</summary>
+        <ul>
+          <li>연차수당, 포상금, 비급여, 환급금처럼 월급이 아닌 돈이 생활 통장으로 들어오면 <b>🪴 화분 → 월급 말고 들어온 돈</b>에 적어.</li>
+          <li>금액, 받은 날, 무슨 돈인지만 적으면 돼. 위의 이름 버튼을 누르면 메모가 채워져.</li>
+          <li>통장에 남은 돈에 더해지고, 그 달 요약에도 나와.</li>
+          <li>다음 월급 예상에는 넣지 않아. 월급은 <b>월급 받았어</b>에 따로 적어.</li>
+          <li>잘못 적었으면 목록의 <b>삭제</b>를 두 번 눌러 지우고 다시 적어.</li>
+          <li><b>비상금에서 가져온 돈</b>은 여기에 적지 않고 <b>🐣 비상금</b>에 적어.</li>
+        </ul>
+      </details>
+      <details>
         <summary>🐣 비상금(아이들 돈) 가져다 쓰기</summary>
         <ul>
           <li>비상금에서 돈을 가져오면 <b>🪴 화분 → 비상금 → 가져왔어</b>에 적어. 통장에 남은 돈에 더해져.</li>
@@ -241,7 +252,7 @@
       <details>
         <summary>숫자 읽는 법</summary>
         <ul>
-          <li><b>지금 통장에 남은 돈</b>: 월급에서 통장·체크·현금으로 나간 돈과 갚은 카드값을 뺀 것. 비상금에서 가져온 돈은 더하고 갚은 돈은 빼. 남으면 다음 달로 이어져.</li>
+          <li><b>지금 통장에 남은 돈</b>: 월급과 월급 말고 들어온 돈에서 통장·체크·현금으로 나간 돈과 갚은 카드값을 뺀 것. 비상금에서 가져온 돈은 더하고 갚은 돈은 빼. 남으면 다음 달로 이어져.</li>
           <li><b>쓸 수 있는 돈</b>: 통장 돈에서 아직 나갈 고정비와 갚을 카드값을 뺀 것.</li>
           <li><b>1일에 갚을 카드값</b>: 이번 달에 카드로 쓴 돈이야. 아직 통장에서 빠지지 않았어. 곧 결제될 고정비도 미리 넣어.</li>
           <li><b>⏰ 곧 나갈 돈</b>: 7일 안에 낼 돈과, 날짜가 지났는데 아직 안 누른 카드값·고정 지출이야.</li>
@@ -371,6 +382,22 @@
           <button type="button" id="payDel" style="flex:1">삭제</button>
         </div>
       </form>
+      <button type="button" id="extraOpen" style="width:100%;margin-top:8px">💵 월급 말고 들어온 돈</button>
+      <form id="extraForm" novalidate hidden style="margin-top:8px">
+        <b>💵 월급 말고 들어온 돈</b>
+        <p class="sub">연차수당, 포상금, 비급여처럼 생활 통장으로 들어온 돈을 적어. 통장에 남은 돈에 더해져.</p>
+        <label for="extraAmount">받은 돈</label>
+        <input id="extraAmount" inputmode="numeric" placeholder="0원" autocomplete="off">
+        <label for="extraDate">받은 날</label>
+        <input id="extraDate" type="date">
+        <label for="extraMemo">무슨 돈이야</label>
+        <input id="extraMemo" maxlength="40" placeholder="예: 연차수당">
+        <div class="chips" id="extraChips" style="margin-top:8px"></div>
+        <p class="sub" id="extraError" role="alert"></p>
+        <button class="primary">저장</button>
+        <button type="button" id="extraCancel" style="width:100%;margin-top:8px">취소</button>
+      </form>
+      <div id="extraList"></div>
     </div>
   </section>
 
@@ -537,6 +564,8 @@ function clean(d){
     bills: arr("bills").filter(b => Number.isFinite(b.amount) && b.amount >= 0),
     // "갚았어"를 누른 카드값. id는 bills와 같다.
     sent: arr("sent").filter(s => isMoney(s.amount) && isDate(s.date)),
+    // 월급 말고 들어온 돈(연차수당, 포상금 등)
+    extras: arr("extras").filter(x => isMoney(x.amount) && isDate(x.date)),
     // 비상금(아이들 돈). borrow는 가져온 것, repay는 갚은 것. old는 통장 계산에 넣지 않는다.
     loans: arr("loans").filter(l => (l.type === "borrow" || l.type === "repay") && isMoney(l.amount) && isDate(l.date)),
     // 통장 잔액을 맞출 때 생기는 차이. 아직 맞추지 않았으면 null
@@ -622,15 +651,16 @@ function summary(p){
   const waiting = p.end <= today() ? [] : data.fixed.filter(f => !isCredit(f.pay) && !paidFixed.some(i => i.fixed === f.id));
   const cards = monthCards(p), billTotal = sum(cards), due = periodBills(p);
   const salaryIn = sum(data.salaries.filter(x => inPeriod(p, x.date)));
+  const extraIn = sum(data.extras.filter(x => inPeriod(p, x.date)));
   const paidCards = sum(data.sent.filter(x => inPeriod(p, x.date)));
-  return {spent:list.filter(i => !i.fixed), used, fixedPaid:sum(paidFixed), fixedWait:sum(waiting), cards, billTotal, due, salaryIn, paidCards};
+  return {spent:list.filter(i => !i.fixed), used, fixedPaid:sum(paidFixed), fixedWait:sum(waiting), cards, billTotal, due, salaryIn, extraIn, paidCards};
 }
 // ---- 통장 ----
-// 들어온 월급에서 통장·현금으로 나간 돈과 갚은 카드값을 빼고, 비상금에서 가져온 돈은 더하고 갚은 돈은 뺀 것. 맞추기 전의 값이다.
+// 들어온 월급과 월급 말고 들어온 돈에서 통장·현금으로 나간 돈과 갚은 카드값을 빼고, 비상금에서 가져온 돈은 더하고 갚은 돈은 뺀 것. 맞추기 전의 값이다.
 const loanSum = (list, type) => sum(list.filter(l => l.type === type));
 const loanCash = () => { const l = data.loans.filter(x => !x.old); return loanSum(l,"borrow") - loanSum(l,"repay"); };
 const loanOwed = () => loanSum(data.loans,"borrow") - loanSum(data.loans,"repay");
-const rawBalance = () => sum(data.salaries) - sum(data.items.filter(i => !isCredit(i.pay))) - sum(data.sent) + loanCash();
+const rawBalance = () => sum(data.salaries) - sum(data.items.filter(i => !isCredit(i.pay))) - sum(data.sent) + loanCash() + sum(data.extras);
 const balanceNow = () => data.offset === null ? null : data.offset + rawBalance();
 // from부터 to 전날까지 나가야 하는 통장 고정비 (아직 안 누른 것)
 function directDue(from, to){
@@ -763,11 +793,13 @@ function renderHome(){
       else text.push(`하루에 약 ${won(Math.floor(c.spendable / Math.max(1, daysBetween(now, c.nextPay))))}`);
     } else text.push("아래 '통장 잔액 맞추기'를 눌러 지금 잔액을 적어 줘.");
     if (c.nextPay > now) text.push(`다음 월급 예상 ${md(c.nextPay)}`);
-    text.push(`${month}월 들어온 월급 ${won(m.salaryIn)} · 갚은 카드값 ${won(m.paidCards)} · 체크·현금 ${won(m.used)}`);
+    text.push(`${month}월 들어온 월급 ${won(m.salaryIn)}${m.extraIn ? ` · 월급 말고 ${won(m.extraIn)}` : ""} · 갚은 카드값 ${won(m.paidCards)} · 체크·현금 ${won(m.used)}`);
   } else {
     $("bigLabel").textContent = past ? `${month}월에 쓴 돈` : `${month}월에 쓸 예정`;
     $("total").textContent = won(m.used + m.fixedPaid + m.billTotal);
-    rows.push(["들어온 월급", won(m.salaryIn)], ["통장·현금 고정", won(m.fixedPaid)], ["체크·현금", won(m.used)]);
+    rows.push(["들어온 월급", won(m.salaryIn)]);
+    if (m.extraIn) rows.push(["월급 말고 들어온 돈", won(m.extraIn)]);
+    rows.push(["통장·현금 고정", won(m.fixedPaid)], ["체크·현금", won(m.used)]);
     m.cards.forEach(b => rows.push([`💳 ${b.card} (${md(b.due)} 갚기)`, won(b.amount)]));
   }
   $("lines").replaceChildren(...rows.map(row));
@@ -793,6 +825,29 @@ function renderHome(){
   $("balOpen").hidden = !isNow;
   $("balForm").hidden = true;
   renderLoans();
+  renderExtras();
+}
+
+// ---- 월급 말고 들어온 돈 ----
+const EXTRA_IDEAS = ["연차수당", "포상금", "비급여", "환급", "선물", "용돈"];
+function renderExtras(){
+  const p = periodFor(viewDate), list = data.extras.filter(x => inPeriod(p, x.date)).sort((a,b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+  $("extraForm").hidden = true; $("extraOpen").hidden = p.start > today();
+  $("extraList").replaceChildren(...list.map(x => {
+    const row = el("div",null,"fx"), mid = el("div",null,"grow"), btn = el("button","삭제","pay");
+    mid.append(el("b", `💵 ${x.memo || "들어온 돈"} ${won(x.amount)}`), el("div", md(x.date), "sub"));
+    btn.type = "button";
+    // 잘못 누르지 않게 두 번 눌러야 지운다.
+    btn.onclick = () => {
+      if (btn.textContent === "삭제") return btn.textContent = "지울까?";
+      const before = data.extras;
+      data.extras = before.filter(e => e.id !== x.id);
+      if (!persist()){ data.extras = before; return; }
+      renderHome();
+    };
+    row.append(mid, btn);
+    return row;
+  }));
 }
 
 // ---- 비상금 ----
@@ -966,6 +1021,7 @@ function summaryText(){
     if (c.balance !== null) out.push(`지금 통장 ${signed(c.balance)}`, `쓸 수 있는 돈 ${signed(c.spendable)}`);
   }
   if (inPeriod(p, today()) && loanOwed() > 0) out.push(`비상금에 갚을 돈 ${won(loanOwed())}`);
+  if (m.extraIn) out.push(`월급 말고 들어온 돈 ${won(m.extraIn)}`);
   out.push(`들어온 월급 ${won(m.salaryIn)}`, `갚은 카드값 ${won(m.paidCards)}`, `통장·현금 고정 ${won(m.fixedPaid)}`, `체크·현금 ${won(m.used)}`);
   m.cards.forEach(b => out.push(`${b.card} 사용(${md(b.due)} 갚기) ${won(b.amount)}`));
   const byCat = CATS.map(c => [c, sum(list.filter(i => !i.fixed && catOf(i.cat) === c))]).filter(([,n]) => n).sort((a,b) => b[1] - a[1]).slice(0,3);
@@ -1182,7 +1238,7 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
 $("prev").onclick = () => { viewDate = addDays(periodFor(viewDate).start, -1); show(tab); };
 $("next").onclick = () => { viewDate = periodFor(viewDate).end; show(tab); };
 
-["amount","payAmount","fAmount","balAmount","loanAmount"].forEach(id => $(id).oninput = e => { const typed = /\d/.test(e.target.value); e.target.value = typed ? num(e.target.value).toLocaleString("ko-KR") : ""; });
+["amount","payAmount","fAmount","balAmount","loanAmount","extraAmount"].forEach(id => $(id).oninput = e => { const typed = /\d/.test(e.target.value); e.target.value = typed ? num(e.target.value).toLocaleString("ko-KR") : ""; });
 $("moods").onclick = e => { const v = e.target.dataset.v; if (!v) return; draft.mood = draft.mood === v ? "" : v; renderForm(); };
 
 $("form").onsubmit = e => {
@@ -1245,6 +1301,26 @@ $("balForm").onsubmit = e => {
   data.offset = num($("balAmount").value) - rawBalance();
   if (!persist()){ Object.assign(data, before); return $("balError").textContent = "저장하지 못했어."; }
   show("home");
+};
+$("extraOpen").onclick = () => {
+  $("extraAmount").value = ""; $("extraMemo").value = ""; $("extraError").textContent = "";
+  const p = periodFor(viewDate);
+  $("extraDate").value = inPeriod(p, today()) ? today() : addDays(p.end, -1);
+  $("extraChips").replaceChildren(...EXTRA_IDEAS.map(w => { const b = el("button", w, "chip"); b.type = "button"; b.onclick = () => $("extraMemo").value = w; return b; }));
+  $("extraForm").hidden = false; $("extraOpen").hidden = true;
+  $("extraAmount").focus();
+};
+$("extraCancel").onclick = () => renderHome();
+$("extraForm").onsubmit = e => {
+  e.preventDefault();
+  const amount = num($("extraAmount").value), date = $("extraDate").value;
+  const missing = !amount ? "받은 돈을 적어 줘." : !date ? "받은 날을 골라 줘." : date > today() ? "받은 날은 오늘까지만 고를 수 있어." : "";
+  if (missing) return $("extraError").textContent = missing;
+  const before = data.extras;
+  data.extras = [...before, {id:newId(), amount, date, memo:$("extraMemo").value.trim()}];
+  if (!persist()){ data.extras = before; return $("extraError").textContent = "저장하지 못했어."; }
+  viewDate = date; show("home");
+  if (!dangerNow().level) chiiCheer("보너스 같은 돈이 들어왔네! 💖");
 };
 $("loanBorrow").onclick = () => openLoan("borrow");
 $("loanRepay").onclick = () => openLoan("repay");
@@ -1323,11 +1399,11 @@ $("import").onchange = async e => {
   const file = e.target.files[0]; if (!file) return;
   try {
     const incoming = clean(JSON.parse(await file.text()));
-    if (!incoming.items.length && !incoming.salaries.length && !incoming.fixed.length && !incoming.loans.length) throw new Error("empty");
+    if (!incoming.items.length && !incoming.salaries.length && !incoming.fixed.length && !incoming.loans.length && !incoming.extras.length) throw new Error("empty");
     // 지금 기록은 지우지 않고 합친다.
     if (!data.salaries.length && !data.fixed.length) data.payday = incoming.payday;
     const merge = key => { const ids = new Set(data[key].map(i => i.id)); const added = incoming[key].filter(i => !ids.has(i.id)); data[key].push(...added); return added.length; };
-    const count = merge("items") + merge("salaries") + merge("fixed") + merge("bills") + merge("sent") + merge("loans");
+    const count = merge("items") + merge("salaries") + merge("fixed") + merge("bills") + merge("sent") + merge("loans") + merge("extras");
     data.credit = {...incoming.credit, ...data.credit};
     data.offset = data.offset ?? incoming.offset;
     data.pays = [...new Set([...data.pays, ...incoming.pays])];
